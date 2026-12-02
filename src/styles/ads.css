@@ -1,0 +1,33 @@
+/* Advertisement styles */
+.ad-label {
+    font-size: 0.7rem;
+    color: #999;
+    margin-bottom: 8px;
+}
+
+#ads-right {
+    width: 180px;
+    padding: 1rem 0;
+    margin-right: 1rem;
+    display: none;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+#tablet-bottom-ad { 
+    display: none; 
+    text-align: center;
+}
+
+/* Show ads on larger screens */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  #tablet-bottom-ad {
+    display: block;
+    margin: 0;
+    padding: 12px;
+  }
+}
+
+@media (min-width: 1280px) {
+  #ads-right { display: block; }
+}

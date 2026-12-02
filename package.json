@@ -1,6 +1,6 @@
 {
   "name": "scrillu",
-  "version": "1.0.1",
+  "version": "1.0.2-alpha.0",
   "description": "...",
   "main": "index.js",
   "scripts": {
@@ -19,11 +19,10 @@
     "fonts",
     "svg"
   ],
-  "author": "Dan Marshall",
+  "author": "Guild of St. Isidore (TO)",
   "license": "MIT",
   "dependencies": {
     "@astrojs/react": "^4.4.2",
-    "@danmarshall/tool-style": "github:danmarshall/tool-style#main",
     "@types/google.fonts": "^1.0.1",
     "astro": "^7.4.7",
     "lucide-react": "^0.562.0",
