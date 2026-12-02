@@ -8,6 +8,9 @@ export default defineConfig({
   vite: {
     build: {
       minify: false
-    }
+    },
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react-dom/client'],
+    },
   }
 });
