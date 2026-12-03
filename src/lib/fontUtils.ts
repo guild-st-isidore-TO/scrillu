@@ -35,23 +35,49 @@ export async function renderSvg(state: any) {
     const lines = text.split('\n');
     const containerModel: any = { models: {} };
 
+    const capitalSize = size * 1.25
+    const capitalBackgroundSize = size * 1.5
+    const accuracy = parseFloat(bezierAccuracy) || undefined;
+
+    let lineModel = null
     lines.forEach((line: string, lineIndex: number) => {
       if (line.length === 0) return;
 
-      const accuracy = parseFloat(bezierAccuracy) || undefined;
-      const lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
-      const yOffset = -lineIndex * size * lineHeight;
+      lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
 
-      makerjs.model.move(lineModel, [0, yOffset]);
+      if (lineIndex === 0) {
+        //------------------------------
+        // Modify first line.
+
+        // Set up large capital
+        const capitalChar = line.slice(0, 1).toLocaleUpperCase()
+        const capitalCharModel = new makerjs.models.Text(font, capitalChar, capitalSize, union, false, accuracy, { kerning });
+        const capitalBackground = new makerjs.models.Square(capitalBackgroundSize)
+        
+        // Set up reset of first line
+        const capitalMargin = size
+        const choppedLine = line.slice(1);
+        const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
+        makerjs.model.move(choppedLineModel, [capitalBackgroundSize + capitalMargin, 0]);
+
+        // Create first line model from capital and chopped text
+      } else {
+        //------------------------------
+        // Regular text lines
+
+        const yOffset = -lineIndex * size * lineHeight;
+        makerjs.model.move(lineModel, [0, yOffset]);
+      }
+
       containerModel.models[`line_${lineIndex}`] = lineModel;
     });
 
     if (separate) {
       let charIndex = 0;
       for (const lineKey in containerModel.models) {
-        const lineModel = containerModel.models[lineKey];
-        for (const charKey in lineModel.models) {
-          lineModel.models[charKey].layer = String(charIndex);
+        const sepLineModel = containerModel.models[lineKey];
+        for (const charKey in sepLineModel.models) {
+          sepLineModel.models[charKey].layer = String(charIndex);
           charIndex++;
         }
       }
