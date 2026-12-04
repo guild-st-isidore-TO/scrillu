@@ -29,7 +29,6 @@ const scrilluLayerOptions = {
 }
 
 const renderIlluminatedCapital = (width: number, height: number, capitalCharModel: makerjs.models.Text, capitalPadding: number) => {
-  console.log(capitalCharModel)
   const capitalCharMeasurements = makerjs.measure.modelExtents(capitalCharModel)
   const capitalCharWidth = capitalCharMeasurements?.width || 0
   const capitalCharHeight = capitalCharMeasurements?.height || 0
@@ -47,7 +46,7 @@ const renderIlluminatedCapital = (width: number, height: number, capitalCharMode
     -capitalBaselineAdjust
   ]
   makerjs.model.move(border, capitalBackgroundAdjust);
-  
+
   // Setting up pattern
   const pattern = {
     paths: {
@@ -76,7 +75,7 @@ const renderIlluminatedCapital = (width: number, height: number, capitalCharMode
 
 export async function renderSvg(state: any) {
   try {
-    const { fontList, fontFamily, fontVariant, customFont, text, size, lineHeight, union, filled, kerning, separate, bezierAccuracy, dxfUnits, fill, stroke, strokeWidth, strokeNonScaling, fillRule } = state;
+    const { fontList, fontFamily, fontVariant, customFont, text, size, lineHeight, union, filled, kerning, bezierAccuracy, dxfUnits, fill, stroke, strokeWidth, strokeNonScaling, fillRule } = state;
 
     let font: any;
 
@@ -131,9 +130,6 @@ export async function renderSvg(state: any) {
           capitalPadding,
         )
 
-        // makerjs.model.addModel(firstLineModel, capitalBackground.background, 'firstLine_0')
-        // makerjs.model.addModel(firstLineModel, capitalBackground.character, 'firstLine_1')
-
         // Set up rest of first line
         const choppedLine = line.slice(1);
         const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
@@ -143,7 +139,6 @@ export async function renderSvg(state: any) {
         ]
 
         makerjs.model.move(choppedLineModel, choppedLineAdjust);
-        // makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
 
         // Create first line model from capital and chopped text
         containerModel.models[`capital_bg`] = capitalBackground.background
@@ -169,23 +164,6 @@ export async function renderSvg(state: any) {
       containerModel.models[`line_${lineIndex}`].layer = '0-text';
     });
 
-    // if (separate) {
-    //   containerModel.models['capital_0'].layer = 'capital_base'
-    //   containerModel.models['capital_1'].layer = 'capital_base'
-
-    //   let charIndex = 0;
-    //   for (const capOrLineKey in containerModel.models) {
-    //     if (capOrLineKey.startsWith('line')) {
-    //       const sepLineModel = containerModel.models[capOrLineKey];
-    //       for (const charKey in sepLineModel.models) {
-    //         sepLineModel.models[charKey].layer = `${capOrLineKey}_${String(charIndex)}`;
-    //         charIndex++;
-    //       }
-    //     }
-    //   }
-    // }
-
-    console.log(containerModel)
     scrilluLayerOptions['0-text'].stroke = stroke
     const svg = makerjs.exporter.toSVG(containerModel, {
       fill: filled ? fill : undefined,

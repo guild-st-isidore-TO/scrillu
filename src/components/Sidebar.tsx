@@ -21,7 +21,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     union,
     kerning,
     filled,
-    separate,
     bezierAccuracy,
     dxfUnits,
     fill,
@@ -262,16 +261,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               id="input-union"
               checked={union}
               onChange={(e) => setState(prev => ({ ...prev, union: e.target.checked }))}
-            />
-          </label>
-
-          <label>
-            separate characters:
-            <input
-              type="checkbox"
-              id="input-separate"
-              checked={separate}
-              onChange={(e) => setState(prev => ({ ...prev, separate: e.target.checked }))}
             />
           </label>
 
