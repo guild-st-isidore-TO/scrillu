@@ -1,31 +1,13 @@
 // @ts-ignore
 import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
+import { scrilluLayerOptions } from '../store/appStore';
 
 const apiKey = 'AIzaSyAOES8EmKhuJEnsn9kS1XKBpxxp-TgN8Jc';
 
 export async function loadGoogleFonts() {
   const res = await fetch(`https://www.googleapis.com/webfonts/v1/webfonts?key=${apiKey}`);
   return res.json();
-}
-
-const scrilluLayerOptions = {
-  '0-text': {
-    className: '',
-    stroke: '#000000',
-  },
-  '1-illum-background': {
-    className: '',
-    stroke: '#ff0000',
-  },
-  '2-illum-pattern': {
-    className: '',
-    stroke: '#00ff00',
-  },
-  '3-illum-letter': {
-    className: '',
-    stroke: '#0000ff',
-  },
 }
 
 const renderIlluminatedCapital = (width: number, height: number, capitalCharModel: makerjs.models.Text, capitalPadding: number) => {
@@ -75,7 +57,29 @@ const renderIlluminatedCapital = (width: number, height: number, capitalCharMode
 
 export async function renderSvg(state: any) {
   try {
-    const { fontList, fontFamily, fontVariant, customFont, text, size, lineHeight, union, filled, kerning, bezierAccuracy, dxfUnits, fill, stroke, strokeWidth, strokeNonScaling, fillRule } = state;
+    const {
+      fontList,
+      fontFamily,
+      fontVariant,
+      customFont,
+      text,
+      size,
+      lineHeight,
+      union,
+      filled,
+      kerning,
+      bezierAccuracy,
+      dxfUnits,
+      stroke0,
+      fill0,
+      stroke1,
+      fill1,
+      stroke2,
+      stroke3,
+      fill3,
+      strokeWidth,
+      fillRule
+    } = state;
 
     let font: any;
 
@@ -164,14 +168,23 @@ export async function renderSvg(state: any) {
       containerModel.models[`line_${lineIndex}`].layer = '0-text';
     });
 
-    scrilluLayerOptions['0-text'].stroke = stroke
+    const layerOptions = { ...scrilluLayerOptions }
+
+    layerOptions['0-text'].stroke = stroke0
+    layerOptions['0-text'].fill = filled ? fill0 : undefined
+    layerOptions['1-illum-background'].stroke = stroke1
+    layerOptions['1-illum-background'].fill = filled ? fill1 : undefined
+    layerOptions['2-illum-pattern'].stroke = stroke2
+    layerOptions['3-illum-letter'].stroke = stroke3
+    layerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
+
     const svg = makerjs.exporter.toSVG(containerModel, {
-      fill: filled ? fill : undefined,
-      stroke: stroke ? stroke : undefined,
+      fill: filled ? fill0 : undefined,
+      stroke: stroke0 ? stroke0 : undefined,
       strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
-      scalingStroke: !strokeNonScaling,
-      layerOptions: scrilluLayerOptions,
+      scalingStroke: false,
+      layerOptions: layerOptions,
     });
 
     const dxf = makerjs.exporter.toDXF(containerModel, {

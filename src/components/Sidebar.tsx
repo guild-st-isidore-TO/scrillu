@@ -23,10 +23,14 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     filled,
     bezierAccuracy,
     dxfUnits,
-    fill,
-    stroke,
+    stroke0,
+    fill0,
+    stroke1,
+    fill1,
+    stroke2,
+    stroke3,
+    fill3,
     strokeWidth,
-    strokeNonScaling,
     fillRule,
   } = state;
 
@@ -169,18 +173,66 @@ export default function Sidebar({ state, setState }: SidebarProps) {
         <summary>Stroke</summary>
         <div>
           <label>
-            Stroke color:
+            Stroke color 0:
             <input
               type="color"
               id="input-stroke"
-              value={stroke}
-              onChange={(e) => setState(prev => ({ ...prev, stroke: e.target.value }))}
+              value={stroke0}
+              onChange={(e) => setState(prev => ({ ...prev, stroke0: e.target.value }))}
             />
             <input
               type="text"
-              value={stroke}
-              onChange={(e) => setState(prev => ({ ...prev, stroke: e.target.value }))}
+              value={stroke0}
+              onChange={(e) => setState(prev => ({ ...prev, stroke0: e.target.value }))}
               placeholder="#000000"
+              style={{ marginLeft: '8px', width: '80px' }}
+            />
+          </label>
+          <label>
+            Stroke color 1:
+            <input
+              type="color"
+              id="input-stroke"
+              value={stroke1}
+              onChange={(e) => setState(prev => ({ ...prev, stroke1: e.target.value }))}
+            />
+            <input
+              type="text"
+              value={stroke1}
+              onChange={(e) => setState(prev => ({ ...prev, stroke1: e.target.value }))}
+              placeholder="#aa0000"
+              style={{ marginLeft: '8px', width: '80px' }}
+            />
+          </label>
+          <label>
+            Stroke color 2:
+            <input
+              type="color"
+              id="input-stroke"
+              value={stroke2}
+              onChange={(e) => setState(prev => ({ ...prev, stroke2: e.target.value }))}
+            />
+            <input
+              type="text"
+              value={stroke2}
+              onChange={(e) => setState(prev => ({ ...prev, stroke2: e.target.value }))}
+              placeholder="#00ff00"
+              style={{ marginLeft: '8px', width: '80px' }}
+            />
+          </label>
+          <label>
+            Stroke color 3:
+            <input
+              type="color"
+              id="input-stroke"
+              value={stroke3}
+              onChange={(e) => setState(prev => ({ ...prev, stroke3: e.target.value }))}
+            />
+            <input
+              type="text"
+              value={stroke3}
+              onChange={(e) => setState(prev => ({ ...prev, stroke3: e.target.value }))}
+              placeholder="#0000ff"
               style={{ marginLeft: '8px', width: '80px' }}
             />
           </label>
@@ -192,16 +244,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               id="input-stroke-width"
               value={strokeWidth}
               onChange={(e) => setState(prev => ({ ...prev, strokeWidth: e.target.value }))}
-            />
-          </label>
-
-          <label>
-            Non-scaling stroke:
-            <input
-              type="checkbox"
-              id="input-stroke-non-scaling"
-              checked={strokeNonScaling}
-              onChange={(e) => setState(prev => ({ ...prev, strokeNonScaling: e.target.checked }))}
             />
           </label>
         </div>
@@ -221,17 +263,49 @@ export default function Sidebar({ state, setState }: SidebarProps) {
           </label>
 
           <label>
-            Fill color:
+            Fill color 0:
             <input
               type="color"
               id="input-fill"
-              value={fill}
-              onChange={(e) => setState(prev => ({ ...prev, fill: e.target.value }))}
+              value={fill0}
+              onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
             />
             <input
               type="text"
-              value={fill}
-              onChange={(e) => setState(prev => ({ ...prev, fill: e.target.value }))}
+              value={fill0}
+              onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
+              placeholder="#000000"
+              style={{ marginLeft: '8px', width: '80px' }}
+            />
+          </label>
+          <label>
+            Fill color 1:
+            <input
+              type="color"
+              id="input-fill"
+              value={fill1}
+              onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
+            />
+            <input
+              type="text"
+              value={fill1}
+              onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
+              placeholder="#ff0000"
+              style={{ marginLeft: '8px', width: '80px' }}
+            />
+          </label>
+          <label>
+            Fill color 3:
+            <input
+              type="color"
+              id="input-fill"
+              value={fill3}
+              onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
+            />
+            <input
+              type="text"
+              value={fill3}
+              onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
               placeholder="#000000"
               style={{ marginLeft: '8px', width: '80px' }}
             />
