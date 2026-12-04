@@ -35,8 +35,9 @@ export async function renderSvg(state: any) {
     const lines = text.split('\n');
     const containerModel: any = { models: {} };
 
-    const capitalSize = size * 1.25
-    const capitalBackgroundSize = size * 1.5
+    const capitalSize = size * 1.375
+    const capitalMargin = size / 8
+    const capitalPadding = size * 0.2
     const accuracy = parseFloat(bezierAccuracy) || undefined;
 
     let lineModel = null
@@ -49,18 +50,48 @@ export async function renderSvg(state: any) {
         // Modify first line.
         const firstLineModel: any = { models: {} };
 
-        // Set up large capital
+        // Set up large capital letter
         const capitalChar = line.slice(0, 1).toLocaleUpperCase()
         const capitalCharModel = new makerjs.models.Text(font, capitalChar, capitalSize, union, false, accuracy, { kerning });
-        const capitalBackground = new makerjs.models.Square(capitalBackgroundSize)
+        const capitalCharMeasurements = makerjs.measure.modelExtents(capitalCharModel)
+        const capitalCharWidth = capitalCharMeasurements?.width || 0
+        const capitalCharHeight = capitalCharMeasurements?.height || 0
+
+        // Set up capital background
+        const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
+        const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
+        const capitalBaselineAdjust = (capitalBackgroundHeight - capitalCharHeight) / 2
+        const capitalBackground = new makerjs.models.Rectangle(
+          capitalBackgroundWidth,
+          capitalBackgroundHeight,
+        )
+
+        // Positioning capital background
+        const capitalBackgroundAdjust = [
+          0,
+          -capitalBaselineAdjust
+        ]
+        makerjs.model.move(capitalBackground, capitalBackgroundAdjust);
         makerjs.model.addModel(firstLineModel, capitalBackground, 'firstLine_0')
+
+        // Positioning capital letter
+        const capitalCharAdjust = [
+          capitalBackgroundWidth / 2,
+          capitalBackgroundHeight / 2 - capitalPadding
+        ]
+        makerjs.model.center(capitalCharModel)
+        makerjs.model.moveRelative(capitalCharModel, capitalCharAdjust);
         makerjs.model.addModel(firstLineModel, capitalCharModel, 'firstLine_1')
-        
+
         // Set up reset of first line
-        const capitalMargin = size
         const choppedLine = line.slice(1);
         const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
-        makerjs.model.move(choppedLineModel, [capitalBackgroundSize + capitalMargin, 0]);
+        const choppedLineAdjust = [
+          capitalBackgroundWidth + capitalMargin,
+          0
+        ]
+
+        makerjs.model.move(choppedLineModel, choppedLineAdjust);
         makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
 
         lineModel = firstLineModel
