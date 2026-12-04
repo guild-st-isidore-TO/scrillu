@@ -102,8 +102,8 @@ export async function renderSvg(state: any) {
           capitalPadding,
         )
 
-        makerjs.model.addModel(firstLineModel, capitalBackground.background, 'firstLine_0')
-        makerjs.model.addModel(firstLineModel, capitalBackground.character, 'firstLine_1')
+        // makerjs.model.addModel(firstLineModel, capitalBackground.background, 'firstLine_0')
+        // makerjs.model.addModel(firstLineModel, capitalBackground.character, 'firstLine_1')
 
         // Set up rest of first line
         const choppedLine = line.slice(1);
@@ -114,10 +114,12 @@ export async function renderSvg(state: any) {
         ]
 
         makerjs.model.move(choppedLineModel, choppedLineAdjust);
-        makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
+        // makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
 
         // Create first line model from capital and chopped text
-        lineModel = firstLineModel
+        containerModel.models[`capital_0`] = capitalBackground.background
+        containerModel.models[`capital_1`] = capitalBackground.character
+        lineModel = choppedLineModel
       } else {
         //------------------------------
         // Regular text lines
@@ -131,16 +133,22 @@ export async function renderSvg(state: any) {
     });
 
     if (separate) {
+      containerModel.models['capital_0'].layer = 'capital_base'
+      containerModel.models['capital_1'].layer = 'capital_base'
+
       let charIndex = 0;
-      for (const lineKey in containerModel.models) {
-        const sepLineModel = containerModel.models[lineKey];
-        for (const charKey in sepLineModel.models) {
-          sepLineModel.models[charKey].layer = String(charIndex);
-          charIndex++;
+      for (const capOrLineKey in containerModel.models) {
+        if (capOrLineKey.startsWith('line')) {
+          const sepLineModel = containerModel.models[capOrLineKey];
+          for (const charKey in sepLineModel.models) {
+            sepLineModel.models[charKey].layer = `${capOrLineKey}_${String(charIndex)}`;
+            charIndex++;
+          }
         }
       }
     }
 
+    console.log(containerModel)
     const svg = makerjs.exporter.toSVG(containerModel, {
       fill: filled ? fill : undefined,
       stroke: stroke ? stroke : undefined,
