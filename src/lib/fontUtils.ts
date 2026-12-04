@@ -35,23 +35,86 @@ export async function renderSvg(state: any) {
     const lines = text.split('\n');
     const containerModel: any = { models: {} };
 
+    const capitalSize = size * 1.375
+    const capitalMargin = size / 8
+    const capitalPadding = size * 0.2
+    const accuracy = parseFloat(bezierAccuracy) || undefined;
+
+    let lineModel = null
     lines.forEach((line: string, lineIndex: number) => {
       if (line.length === 0) return;
 
-      const accuracy = parseFloat(bezierAccuracy) || undefined;
-      const lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
-      const yOffset = -lineIndex * size * lineHeight;
 
-      makerjs.model.move(lineModel, [0, yOffset]);
+      if (lineIndex === 0) {
+        //------------------------------
+        // Modify first line.
+        const firstLineModel: any = { models: {} };
+
+        // Set up large capital letter
+        const capitalChar = line.slice(0, 1).toLocaleUpperCase()
+        const capitalCharModel = new makerjs.models.Text(font, capitalChar, capitalSize, union, false, accuracy, { kerning });
+        const capitalCharMeasurements = makerjs.measure.modelExtents(capitalCharModel)
+        const capitalCharWidth = capitalCharMeasurements?.width || 0
+        const capitalCharHeight = capitalCharMeasurements?.height || 0
+
+        // Set up capital background
+        const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
+        const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
+        const capitalBaselineAdjust = (capitalBackgroundHeight - capitalCharHeight) / 2
+        const capitalBackground = new makerjs.models.Rectangle(
+          capitalBackgroundWidth,
+          capitalBackgroundHeight,
+        )
+
+        // Positioning capital background
+        const capitalBackgroundAdjust = [
+          0,
+          -capitalBaselineAdjust
+        ]
+        makerjs.model.move(capitalBackground, capitalBackgroundAdjust);
+        makerjs.model.addModel(firstLineModel, capitalBackground, 'firstLine_0')
+
+        // Positioning capital letter
+        const capitalCharAdjust = [
+          capitalBackgroundWidth / 2,
+          capitalBackgroundHeight / 2 - capitalPadding
+        ]
+        makerjs.model.center(capitalCharModel)
+        makerjs.model.moveRelative(capitalCharModel, capitalCharAdjust);
+        makerjs.model.addModel(firstLineModel, capitalCharModel, 'firstLine_1')
+
+        // Set up reset of first line
+        const choppedLine = line.slice(1);
+        const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
+        const choppedLineAdjust = [
+          capitalBackgroundWidth + capitalMargin,
+          0
+        ]
+
+        makerjs.model.move(choppedLineModel, choppedLineAdjust);
+        makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
+
+        lineModel = firstLineModel
+
+        // Create first line model from capital and chopped text
+      } else {
+        //------------------------------
+        // Regular text lines
+
+        lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
+        const yOffset = -lineIndex * size * lineHeight;
+        makerjs.model.move(lineModel, [0, yOffset]);
+      }
+
       containerModel.models[`line_${lineIndex}`] = lineModel;
     });
 
     if (separate) {
       let charIndex = 0;
       for (const lineKey in containerModel.models) {
-        const lineModel = containerModel.models[lineKey];
-        for (const charKey in lineModel.models) {
-          lineModel.models[charKey].layer = String(charIndex);
+        const sepLineModel = containerModel.models[lineKey];
+        for (const charKey in sepLineModel.models) {
+          sepLineModel.models[charKey].layer = String(charIndex);
           charIndex++;
         }
       }
