@@ -9,6 +9,25 @@ export async function loadGoogleFonts() {
   return res.json();
 }
 
+const scrilluLayerOptions = {
+  '0-text': {
+    className: '',
+    stroke: '#000000',
+  },
+  '1-illum-background': {
+    className: '',
+    stroke: '#ff0000',
+  },
+  '2-illum-pattern': {
+    className: '',
+    stroke: '#00ff00',
+  },
+  '3-illum-letter': {
+    className: '',
+    stroke: '#0000ff',
+  },
+}
+
 const renderIlluminatedCapital = (width: number, height: number, capitalCharModel: makerjs.models.Text, capitalPadding: number) => {
   console.log(capitalCharModel)
   const capitalCharMeasurements = makerjs.measure.modelExtents(capitalCharModel)
@@ -28,6 +47,15 @@ const renderIlluminatedCapital = (width: number, height: number, capitalCharMode
     -capitalBaselineAdjust
   ]
   makerjs.model.move(border, capitalBackgroundAdjust);
+  
+  // Setting up pattern
+  const pattern = {
+    paths: {
+      '0': new makerjs.paths.Line([0, 0], [width, height]),
+      '1': new makerjs.paths.Line([0, height], [width, 0]),
+    }
+  }
+  makerjs.model.move(pattern, capitalBackgroundAdjust);
 
   // Positioning capital letter
   const capitalCharAdjust = [
@@ -39,6 +67,7 @@ const renderIlluminatedCapital = (width: number, height: number, capitalCharMode
 
   const capitalSubmodels = {
     background: border,
+    pattern: pattern,
     character: capitalCharModel,
   }
 
@@ -117,8 +146,15 @@ export async function renderSvg(state: any) {
         // makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
 
         // Create first line model from capital and chopped text
-        containerModel.models[`capital_0`] = capitalBackground.background
-        containerModel.models[`capital_1`] = capitalBackground.character
+        containerModel.models[`capital_bg`] = capitalBackground.background
+        containerModel.models[`capital_bg`].layer = '1-illum-background'
+
+        containerModel.models[`capital_pattern`] = capitalBackground.pattern
+        containerModel.models[`capital_pattern`].layer = '2-illum-pattern'
+
+        containerModel.models[`capital_letter`] = capitalBackground.character
+        containerModel.models[`capital_letter`].layer = '3-illum-letter'
+
         lineModel = choppedLineModel
       } else {
         //------------------------------
@@ -130,31 +166,34 @@ export async function renderSvg(state: any) {
       }
 
       containerModel.models[`line_${lineIndex}`] = lineModel;
+      containerModel.models[`line_${lineIndex}`].layer = '0-text';
     });
 
-    if (separate) {
-      containerModel.models['capital_0'].layer = 'capital_base'
-      containerModel.models['capital_1'].layer = 'capital_base'
+    // if (separate) {
+    //   containerModel.models['capital_0'].layer = 'capital_base'
+    //   containerModel.models['capital_1'].layer = 'capital_base'
 
-      let charIndex = 0;
-      for (const capOrLineKey in containerModel.models) {
-        if (capOrLineKey.startsWith('line')) {
-          const sepLineModel = containerModel.models[capOrLineKey];
-          for (const charKey in sepLineModel.models) {
-            sepLineModel.models[charKey].layer = `${capOrLineKey}_${String(charIndex)}`;
-            charIndex++;
-          }
-        }
-      }
-    }
+    //   let charIndex = 0;
+    //   for (const capOrLineKey in containerModel.models) {
+    //     if (capOrLineKey.startsWith('line')) {
+    //       const sepLineModel = containerModel.models[capOrLineKey];
+    //       for (const charKey in sepLineModel.models) {
+    //         sepLineModel.models[charKey].layer = `${capOrLineKey}_${String(charIndex)}`;
+    //         charIndex++;
+    //       }
+    //     }
+    //   }
+    // }
 
     console.log(containerModel)
+    scrilluLayerOptions['0-text'].stroke = stroke
     const svg = makerjs.exporter.toSVG(containerModel, {
       fill: filled ? fill : undefined,
       stroke: stroke ? stroke : undefined,
       strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
       scalingStroke: !strokeNonScaling,
+      layerOptions: scrilluLayerOptions,
     });
 
     const dxf = makerjs.exporter.toDXF(containerModel, {
