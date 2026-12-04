@@ -1,34 +1,13 @@
 // @ts-ignore
 import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
+import { scrilluLayerOptions } from '../store/appStore';
 
 const apiKey = 'AIzaSyAOES8EmKhuJEnsn9kS1XKBpxxp-TgN8Jc';
 
 export async function loadGoogleFonts() {
   const res = await fetch(`https://www.googleapis.com/webfonts/v1/webfonts?key=${apiKey}`);
   return res.json();
-}
-
-const scrilluLayerOptions = {
-  '0-text': {
-    className: '',
-    stroke: '#000000',
-    fill: '#000000',
-  },
-  '1-illum-background': {
-    className: '',
-    stroke: '#aa0000',
-    fill: '#ff0000',
-  },
-  '2-illum-pattern': {
-    className: '',
-    stroke: '#00ff00',
-  },
-  '3-illum-letter': {
-    className: '',
-    stroke: '#0000ff',
-    fill: '#000000',
-  },
 }
 
 const renderIlluminatedCapital = (width: number, height: number, capitalCharModel: makerjs.models.Text, capitalPadding: number) => {
@@ -189,13 +168,15 @@ export async function renderSvg(state: any) {
       containerModel.models[`line_${lineIndex}`].layer = '0-text';
     });
 
-    scrilluLayerOptions['0-text'].stroke = stroke0
-    scrilluLayerOptions['0-text'].fill = filled ? fill0 : undefined
-    scrilluLayerOptions['1-illum-background'].stroke = stroke1
-    scrilluLayerOptions['1-illum-background'].fill = filled ? fill1 : undefined
-    scrilluLayerOptions['2-illum-pattern'].stroke = stroke2
-    scrilluLayerOptions['3-illum-letter'].stroke = stroke3
-    scrilluLayerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
+    const layerOptions = { ...scrilluLayerOptions }
+
+    layerOptions['0-text'].stroke = stroke0
+    layerOptions['0-text'].fill = filled ? fill0 : undefined
+    layerOptions['1-illum-background'].stroke = stroke1
+    layerOptions['1-illum-background'].fill = filled ? fill1 : undefined
+    layerOptions['2-illum-pattern'].stroke = stroke2
+    layerOptions['3-illum-letter'].stroke = stroke3
+    layerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
 
     const svg = makerjs.exporter.toSVG(containerModel, {
       fill: filled ? fill0 : undefined,
@@ -203,7 +184,7 @@ export async function renderSvg(state: any) {
       strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
       scalingStroke: false,
-      layerOptions: scrilluLayerOptions,
+      layerOptions: layerOptions,
     });
 
     const dxf = makerjs.exporter.toDXF(containerModel, {

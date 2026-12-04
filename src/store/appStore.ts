@@ -1,5 +1,27 @@
 type FillRule = 'nonzero' | 'evenodd';
 
+export const scrilluLayerOptions = {
+  '0-text': {
+    className: '0-text',
+    stroke: '#000000',
+    fill: '#000000',
+  },
+  '1-illum-background': {
+    className: '1-illum-background',
+    stroke: '#aa0000',
+    fill: '#ff0000',
+  },
+  '2-illum-pattern': {
+    className: '2-illum-pattern',
+    stroke: '#00ff00',
+  },
+  '3-illum-letter': {
+    className: '3-illum-letter',
+    stroke: '#0000ff',
+    fill: '#0000aa',
+  },
+}
+
 export interface AppState {
   fontList: any;
   customFont?: any;
@@ -40,13 +62,13 @@ export const defaultState: AppState = {
   filled: false,
   bezierAccuracy: '',
   dxfUnits: '',
-  stroke0: '#000000',
-  fill0: '#000000',
-  stroke1: '#aa0000',
-  fill1: '#ff0000',
-  stroke2: '#00ff00',
-  stroke3: '#0000ff',
-  fill3: '#000000',
+  stroke0: scrilluLayerOptions["0-text"].stroke,
+  fill0: scrilluLayerOptions["0-text"].fill,
+  stroke1: scrilluLayerOptions["1-illum-background"].stroke,
+  fill1: scrilluLayerOptions["1-illum-background"].fill,
+  stroke2: scrilluLayerOptions["2-illum-pattern"].stroke,
+  stroke3: scrilluLayerOptions["3-illum-letter"].stroke,
+  fill3: scrilluLayerOptions["3-illum-letter"].fill,
   strokeWidth: '0.25mm',
   fillRule: 'evenodd' as FillRule,
   svgOutput: '',
