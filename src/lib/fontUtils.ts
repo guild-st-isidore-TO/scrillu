@@ -13,10 +13,12 @@ const scrilluLayerOptions = {
   '0-text': {
     className: '',
     stroke: '#000000',
+    fill: '#000000',
   },
   '1-illum-background': {
     className: '',
-    stroke: '#ff0000',
+    stroke: '#aa0000',
+    fill: '#ff0000',
   },
   '2-illum-pattern': {
     className: '',
@@ -25,6 +27,7 @@ const scrilluLayerOptions = {
   '3-illum-letter': {
     className: '',
     stroke: '#0000ff',
+    fill: '#000000',
   },
 }
 
@@ -75,7 +78,29 @@ const renderIlluminatedCapital = (width: number, height: number, capitalCharMode
 
 export async function renderSvg(state: any) {
   try {
-    const { fontList, fontFamily, fontVariant, customFont, text, size, lineHeight, union, filled, kerning, bezierAccuracy, dxfUnits, fill, stroke, strokeWidth, strokeNonScaling, fillRule } = state;
+    const {
+      fontList,
+      fontFamily,
+      fontVariant,
+      customFont,
+      text,
+      size,
+      lineHeight,
+      union,
+      filled,
+      kerning,
+      bezierAccuracy,
+      dxfUnits,
+      stroke0,
+      fill0,
+      stroke1,
+      fill1,
+      stroke2,
+      stroke3,
+      fill3,
+      strokeWidth,
+      fillRule
+    } = state;
 
     let font: any;
 
@@ -164,13 +189,20 @@ export async function renderSvg(state: any) {
       containerModel.models[`line_${lineIndex}`].layer = '0-text';
     });
 
-    scrilluLayerOptions['0-text'].stroke = stroke
+    scrilluLayerOptions['0-text'].stroke = stroke0
+    scrilluLayerOptions['0-text'].fill = filled ? fill0 : undefined
+    scrilluLayerOptions['1-illum-background'].stroke = stroke1
+    scrilluLayerOptions['1-illum-background'].fill = filled ? fill1 : undefined
+    scrilluLayerOptions['2-illum-pattern'].stroke = stroke2
+    scrilluLayerOptions['3-illum-letter'].stroke = stroke3
+    scrilluLayerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
+
     const svg = makerjs.exporter.toSVG(containerModel, {
-      fill: filled ? fill : undefined,
-      stroke: stroke ? stroke : undefined,
+      fill: filled ? fill0 : undefined,
+      stroke: stroke0 ? stroke0 : undefined,
       strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
-      scalingStroke: !strokeNonScaling,
+      scalingStroke: false,
       layerOptions: scrilluLayerOptions,
     });
 

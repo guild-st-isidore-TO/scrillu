@@ -11,13 +11,16 @@ export interface AppState {
   union: boolean;
   kerning: boolean;
   filled: boolean;
-  separate: boolean;
   bezierAccuracy: string;
   dxfUnits: string;
-  fill: string;
-  stroke: string;
+  stroke0: string;
+  fill0: string;
+  stroke1: string;
+  fill1: string;
+  stroke2: string;
+  stroke3: string;
+  fill3: string;
   strokeWidth: string;
-  strokeNonScaling: boolean;
   fillRule: FillRule;
   svgOutput: string;
   dxfOutput: string;
@@ -35,13 +38,16 @@ export const defaultState: AppState = {
   union: false,
   kerning: true,
   filled: false,
-  separate: false,
   bezierAccuracy: '',
   dxfUnits: '',
-  fill: '#000000',
-  stroke: '#000000',
+  stroke0: '#000000',
+  fill0: '#000000',
+  stroke1: '#aa0000',
+  fill1: '#ff0000',
+  stroke2: '#00ff00',
+  stroke3: '#0000ff',
+  fill3: '#000000',
   strokeWidth: '0.25mm',
-  strokeNonScaling: true,
   fillRule: 'evenodd' as FillRule,
   svgOutput: '',
   dxfOutput: '',
