@@ -9,9 +9,73 @@ export async function loadGoogleFonts() {
   return res.json();
 }
 
+const scrilluLayerOptions = {
+  '0-text': {
+    className: '',
+    stroke: '#000000',
+  },
+  '1-illum-background': {
+    className: '',
+    stroke: '#ff0000',
+  },
+  '2-illum-pattern': {
+    className: '',
+    stroke: '#00ff00',
+  },
+  '3-illum-letter': {
+    className: '',
+    stroke: '#0000ff',
+  },
+}
+
+const renderIlluminatedCapital = (width: number, height: number, capitalCharModel: makerjs.models.Text, capitalPadding: number) => {
+  const capitalCharMeasurements = makerjs.measure.modelExtents(capitalCharModel)
+  const capitalCharWidth = capitalCharMeasurements?.width || 0
+  const capitalCharHeight = capitalCharMeasurements?.height || 0
+  const capitalBaselineAdjust = (height - capitalCharHeight) / 2
+
+  // Setting up background
+  const border = new makerjs.models.Rectangle(
+    width,
+    height,
+  )
+
+  // Positioning capital background
+  const capitalBackgroundAdjust = [
+    0,
+    -capitalBaselineAdjust
+  ]
+  makerjs.model.move(border, capitalBackgroundAdjust);
+
+  // Setting up pattern
+  const pattern = {
+    paths: {
+      '0': new makerjs.paths.Line([0, 0], [width, height]),
+      '1': new makerjs.paths.Line([0, height], [width, 0]),
+    }
+  }
+  makerjs.model.move(pattern, capitalBackgroundAdjust);
+
+  // Positioning capital letter
+  const capitalCharAdjust = [
+    width / 2,
+    height / 2 - capitalPadding
+  ]
+  makerjs.model.center(capitalCharModel)
+  makerjs.model.moveRelative(capitalCharModel, capitalCharAdjust);
+
+  const capitalSubmodels = {
+    background: border,
+    pattern: pattern,
+    character: capitalCharModel,
+  }
+
+  return capitalSubmodels
+}
+
 export async function renderSvg(state: any) {
   try {
-    const { fontList, fontFamily, fontVariant, customFont, text, size, lineHeight, union, filled, kerning, separate, bezierAccuracy, dxfUnits, fill, stroke, strokeWidth, strokeNonScaling, fillRule } = state;
+    const { fontList, fontFamily, fontVariant, customFont, text, size, lineHeight, union, filled, kerning, bezierAccuracy, dxfUnits, fill, stroke, strokeWidth, strokeNonScaling, fillRule } = state;
 
     let font: any;
 
@@ -44,7 +108,6 @@ export async function renderSvg(state: any) {
     lines.forEach((line: string, lineIndex: number) => {
       if (line.length === 0) return;
 
-
       if (lineIndex === 0) {
         //------------------------------
         // Modify first line.
@@ -60,30 +123,14 @@ export async function renderSvg(state: any) {
         // Set up capital background
         const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
         const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
-        const capitalBaselineAdjust = (capitalBackgroundHeight - capitalCharHeight) / 2
-        const capitalBackground = new makerjs.models.Rectangle(
+        const capitalBackground = renderIlluminatedCapital(
           capitalBackgroundWidth,
           capitalBackgroundHeight,
+          capitalCharModel,
+          capitalPadding,
         )
 
-        // Positioning capital background
-        const capitalBackgroundAdjust = [
-          0,
-          -capitalBaselineAdjust
-        ]
-        makerjs.model.move(capitalBackground, capitalBackgroundAdjust);
-        makerjs.model.addModel(firstLineModel, capitalBackground, 'firstLine_0')
-
-        // Positioning capital letter
-        const capitalCharAdjust = [
-          capitalBackgroundWidth / 2,
-          capitalBackgroundHeight / 2 - capitalPadding
-        ]
-        makerjs.model.center(capitalCharModel)
-        makerjs.model.moveRelative(capitalCharModel, capitalCharAdjust);
-        makerjs.model.addModel(firstLineModel, capitalCharModel, 'firstLine_1')
-
-        // Set up reset of first line
+        // Set up rest of first line
         const choppedLine = line.slice(1);
         const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
         const choppedLineAdjust = [
@@ -92,11 +139,18 @@ export async function renderSvg(state: any) {
         ]
 
         makerjs.model.move(choppedLineModel, choppedLineAdjust);
-        makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
-
-        lineModel = firstLineModel
 
         // Create first line model from capital and chopped text
+        containerModel.models[`capital_bg`] = capitalBackground.background
+        containerModel.models[`capital_bg`].layer = '1-illum-background'
+
+        containerModel.models[`capital_pattern`] = capitalBackground.pattern
+        containerModel.models[`capital_pattern`].layer = '2-illum-pattern'
+
+        containerModel.models[`capital_letter`] = capitalBackground.character
+        containerModel.models[`capital_letter`].layer = '3-illum-letter'
+
+        lineModel = choppedLineModel
       } else {
         //------------------------------
         // Regular text lines
@@ -107,25 +161,17 @@ export async function renderSvg(state: any) {
       }
 
       containerModel.models[`line_${lineIndex}`] = lineModel;
+      containerModel.models[`line_${lineIndex}`].layer = '0-text';
     });
 
-    if (separate) {
-      let charIndex = 0;
-      for (const lineKey in containerModel.models) {
-        const sepLineModel = containerModel.models[lineKey];
-        for (const charKey in sepLineModel.models) {
-          sepLineModel.models[charKey].layer = String(charIndex);
-          charIndex++;
-        }
-      }
-    }
-
+    scrilluLayerOptions['0-text'].stroke = stroke
     const svg = makerjs.exporter.toSVG(containerModel, {
       fill: filled ? fill : undefined,
       stroke: stroke ? stroke : undefined,
       strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
       scalingStroke: !strokeNonScaling,
+      layerOptions: scrilluLayerOptions,
     });
 
     const dxf = makerjs.exporter.toDXF(containerModel, {
