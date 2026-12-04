@@ -43,28 +43,34 @@ export async function renderSvg(state: any) {
     lines.forEach((line: string, lineIndex: number) => {
       if (line.length === 0) return;
 
-      lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
 
       if (lineIndex === 0) {
         //------------------------------
         // Modify first line.
+        const firstLineModel: any = { models: {} };
 
         // Set up large capital
         const capitalChar = line.slice(0, 1).toLocaleUpperCase()
         const capitalCharModel = new makerjs.models.Text(font, capitalChar, capitalSize, union, false, accuracy, { kerning });
         const capitalBackground = new makerjs.models.Square(capitalBackgroundSize)
+        makerjs.model.addModel(firstLineModel, capitalBackground, 'firstLine_0')
+        makerjs.model.addModel(firstLineModel, capitalCharModel, 'firstLine_1')
         
         // Set up reset of first line
         const capitalMargin = size
         const choppedLine = line.slice(1);
         const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
         makerjs.model.move(choppedLineModel, [capitalBackgroundSize + capitalMargin, 0]);
+        makerjs.model.addModel(firstLineModel, choppedLineModel, 'firstLine_2')
+
+        lineModel = firstLineModel
 
         // Create first line model from capital and chopped text
       } else {
         //------------------------------
         // Regular text lines
 
+        lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
         const yOffset = -lineIndex * size * lineHeight;
         makerjs.model.move(lineModel, [0, yOffset]);
       }

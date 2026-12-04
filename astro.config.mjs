@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 export default defineConfig({
   integrations: [react()],
   site: 'https://www.example.com',
-  base: '/google-font-to-svg-path',
+  base: '/scrillu',
   vite: {
     build: {
       minify: false
