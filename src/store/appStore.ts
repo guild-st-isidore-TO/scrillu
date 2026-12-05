@@ -1,4 +1,5 @@
 type FillRule = 'nonzero' | 'evenodd';
+type GridType = 'loose' | 'tight';
 
 export const scrilluLayerOptions = {
   '0-text': {
@@ -47,6 +48,10 @@ export interface AppState {
   svgOutput: string;
   dxfOutput: string;
   errorMessage: string;
+  particleType: string;
+  particleRadius: number;
+  gridType: string;
+  gridUnitSize: number;
 }
 
 export const defaultState: AppState = {
@@ -74,4 +79,8 @@ export const defaultState: AppState = {
   svgOutput: '',
   dxfOutput: '',
   errorMessage: '',
+  particleType: 'cross',
+  particleRadius: 4,
+  gridType: 'loose' as GridType,
+  gridUnitSize: 20,
 };

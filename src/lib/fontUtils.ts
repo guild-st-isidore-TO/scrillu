@@ -2,57 +2,13 @@
 import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
 import { scrilluLayerOptions } from '../store/appStore';
+import { renderIlluminatedCapital } from './illuminationUtils';
 
 const apiKey = 'AIzaSyAOES8EmKhuJEnsn9kS1XKBpxxp-TgN8Jc';
 
 export async function loadGoogleFonts() {
   const res = await fetch(`https://www.googleapis.com/webfonts/v1/webfonts?key=${apiKey}`);
   return res.json();
-}
-
-const renderIlluminatedCapital = (width: number, height: number, capitalCharModel: makerjs.models.Text, capitalPadding: number) => {
-  const capitalCharMeasurements = makerjs.measure.modelExtents(capitalCharModel)
-  const capitalCharWidth = capitalCharMeasurements?.width || 0
-  const capitalCharHeight = capitalCharMeasurements?.height || 0
-  const capitalBaselineAdjust = (height - capitalCharHeight) / 2
-
-  // Setting up background
-  const border = new makerjs.models.Rectangle(
-    width,
-    height,
-  )
-
-  // Positioning capital background
-  const capitalBackgroundAdjust = [
-    0,
-    -capitalBaselineAdjust
-  ]
-  makerjs.model.move(border, capitalBackgroundAdjust);
-
-  // Setting up pattern
-  const pattern = {
-    paths: {
-      '0': new makerjs.paths.Line([0, 0], [width, height]),
-      '1': new makerjs.paths.Line([0, height], [width, 0]),
-    }
-  }
-  makerjs.model.move(pattern, capitalBackgroundAdjust);
-
-  // Positioning capital letter
-  const capitalCharAdjust = [
-    width / 2,
-    height / 2 - capitalPadding
-  ]
-  makerjs.model.center(capitalCharModel)
-  makerjs.model.moveRelative(capitalCharModel, capitalCharAdjust);
-
-  const capitalSubmodels = {
-    background: border,
-    pattern: pattern,
-    character: capitalCharModel,
-  }
-
-  return capitalSubmodels
 }
 
 export async function renderSvg(state: any) {
@@ -78,7 +34,11 @@ export async function renderSvg(state: any) {
       stroke3,
       fill3,
       strokeWidth,
-      fillRule
+      fillRule,
+      particleType,
+      particleRadius,
+      gridType,
+      gridUnitSize,
     } = state;
 
     let font: any;
@@ -127,11 +87,20 @@ export async function renderSvg(state: any) {
         // Set up capital background
         const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
         const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
+        // const particleType = 'cross'
+        // const particleRadius = 4
+        // const gridType = 'loose'
+        // const gridUnitSize = 20
+
         const capitalBackground = renderIlluminatedCapital(
           capitalBackgroundWidth,
           capitalBackgroundHeight,
           capitalCharModel,
           capitalPadding,
+          particleType,
+          particleRadius,
+          gridType,
+          gridUnitSize,
         )
 
         // Set up rest of first line

@@ -41,6 +41,10 @@ export default function App() {
     state.fill3,
     state.strokeWidth,
     state.fillRule,
+    state.particleType,
+    state.particleRadius,
+    state.gridType,
+    state.gridUnitSize,
   ]);
 
   return (
