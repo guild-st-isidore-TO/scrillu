@@ -1,7 +1,5 @@
 // @ts-ignore
 import makerjs from 'makerjs';
-import * as opentype from 'opentype.js';
-import { scrilluLayerOptions } from '../store/appStore';
 
 /**
  * Collection of all possible ordered pairs (a, b) such that the first element a belongs to set A and the second element b belongs to set B.

@@ -32,6 +32,10 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     fill3,
     strokeWidth,
     fillRule,
+    particleType,
+    particleRadius,
+    gridType,
+    gridUnitSize,
   } = state;
 
   const fontVariants = fontList && fontFamily
@@ -266,7 +270,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
             Fill color 0:
             <input
               type="color"
-              id="input-fill"
+              id="input-fill-0"
               value={fill0}
               onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
             />
@@ -282,7 +286,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
             Fill color 1:
             <input
               type="color"
-              id="input-fill"
+              id="input-fill-1"
               value={fill1}
               onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
             />
@@ -298,7 +302,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
             Fill color 3:
             <input
               type="color"
-              id="input-fill"
+              id="input-fill-3"
               value={fill3}
               onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
             />
@@ -364,6 +368,60 @@ export default function Sidebar({ state, setState }: SidebarProps) {
                 </option>
               ))}
             </select>
+          </label>
+        </div>
+      </details>
+
+      <details>
+        <summary>Illumination</summary>
+        <div>
+          <label>
+            Particle Type:
+            <select
+              id="input-particle-type"
+              value={particleType}
+              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value}))}
+            >
+              <option value="none">none</option>
+              <option value="cross">cross</option>
+              <option value="x">x</option>
+              <option value="square">square</option>
+              <option value="diamond">diamond</option>
+              <option value="star">star</option>
+              <option value="circle">circle</option>
+            </select>
+          </label>
+
+          <label>
+            Particle Radius:
+            <input
+              type="number"
+              id="input-particle-radius"
+              value={particleRadius}
+              onChange={(e) => setState(prev => ({ ...prev, particleRadius: Number(e.target.value) }))}
+            />
+          </label>
+
+          <label>
+            Grid Type:
+            <select
+              id="input-grid-type"
+              value={gridType}
+              onChange={(e) => setState(prev => ({ ...prev, gridType: e.target.value as 'loose' | 'tight' }))}
+            >
+              <option value="loose">loose</option>
+              <option value="tight">tight</option>
+            </select>
+          </label>
+
+          <label>
+            Grid Unit Size:
+            <input
+              type="number"
+              id="input-grid-unit-size"
+              value={gridUnitSize}
+              onChange={(e) => setState(prev => ({ ...prev, gridUnitSize: Number(e.target.value) }))}
+            />
           </label>
         </div>
       </details>
