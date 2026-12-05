@@ -52,6 +52,7 @@ export interface AppState {
   particleRadius: number;
   gridType: string;
   gridUnitSize: number;
+  tracking: number;
 }
 
 export const defaultState: AppState = {
@@ -83,4 +84,5 @@ export const defaultState: AppState = {
   particleRadius: 4,
   gridType: 'loose' as GridType,
   gridUnitSize: 20,
+  tracking: 0,
 };

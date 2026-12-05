@@ -45,6 +45,7 @@ export default function App() {
     state.particleRadius,
     state.gridType,
     state.gridUnitSize,
+    state.tracking,
   ]);
 
   return (
