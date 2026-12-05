@@ -83,11 +83,20 @@ export async function renderSvg(state: any) {
         // Set up capital background
         const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
         const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
+        const particleType = 'cross'
+        const particleRadius = 4
+        const gridType = 'loose'
+        const gridUnitSize = 20
+
         const capitalBackground = renderIlluminatedCapital(
           capitalBackgroundWidth,
           capitalBackgroundHeight,
           capitalCharModel,
           capitalPadding,
+          particleType,
+          particleRadius,
+          gridType,
+          gridUnitSize,
         )
 
         // Set up rest of first line

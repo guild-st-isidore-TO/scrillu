@@ -25,6 +25,11 @@ export interface IlluminationGridData {
     secondaryGridPoints: number[][];
 }
 
+export type ParticlePath = makerjs.paths.Line
+    | makerjs.paths.Circle
+export type ParticleModel =
+    | makerjs.models.Square
+
 /**
  * Sets up a grid for the illumination ornaments
  * @param width - width of the area to be decorated
@@ -45,10 +50,10 @@ export const setupIlluminationGrid = (
     //------------------------------
     // Base calculations
 
-    const primaryGridUnitsX = Math.trunc(width / unitSize)
+    const primaryGridUnitsX = Math.trunc(width / unitSize) + 1
     const primaryGridPaddingX = width % unitSize / 2
 
-    const primaryGridUnitsY = Math.trunc(height / unitSize)
+    const primaryGridUnitsY = Math.trunc(height / unitSize) + 1
     const primaryGridPaddingY = height % unitSize / 2
 
     const secondaryGridUnitsX = primaryGridUnitsX - 1
@@ -122,24 +127,24 @@ export const drawIlluminationGrid = (
     gridData.primaryGridXCoords.forEach((pgxCoord, pgxCoordIdx) => {
         const startPt = [pgxCoord, 0]
         const endPt = [pgxCoord, height]
-        iGridPaths[`illum_grid_line_${pgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+        iGridPaths[`illum_grid_line_pgx${pgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
     })
     gridData.primaryGridYCoords.forEach((pgyCoord, pgyCoordIdx) => {
         const startPt = [0, pgyCoord]
         const endPt = [width, pgyCoord]
-        iGridPaths[`illum_grid_line_${pgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+        iGridPaths[`illum_grid_line_pgy${pgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
     })
 
     if (mode === 'tight') {
         gridData.secondaryGridXCoords.forEach((sgxCoord, sgxCoordIdx) => {
             const startPt = [sgxCoord, 0]
             const endPt = [sgxCoord, height]
-            iGridPaths[`illum_grid_line_${sgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+            iGridPaths[`illum_grid_line_sgx${sgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
         })
         gridData.secondaryGridYCoords.forEach((sgyCoord, sgyCoordIdx) => {
             const startPt = [0, sgyCoord]
             const endPt = [width, sgyCoord]
-            iGridPaths[`illum_grid_line_${sgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+            iGridPaths[`illum_grid_line_sgy${sgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
         })
     }
 
@@ -159,29 +164,63 @@ export const drawIlluminationGrid = (
 export const drawIlluminationParticle = (
     particleType: string,
     radius = 3,
-    unitSize = 3,
 ) => {
-    let particlePaths: makerjs.IModel = {
-        paths: {}
-    }
+    const iParticlePaths: Record<string, ParticlePath> = {}
+    const iParticleModels: Record<string, ParticleModel> = {}
+    const diametre = radius * 2
+    const unitSize = (radius / Math.sqrt(2)) * 2
 
     switch (particleType) {
         case 'cross':
+            const crossLine1 = new makerjs.paths.Line([diametre / -2, 0], [diametre / 2, 0])
+            const crossLine2 = new makerjs.paths.Line([0, diametre / -2], [0, diametre / 2])
+            iParticlePaths['illum_particle_0'] = crossLine1
+            iParticlePaths['illum_particle_1'] = crossLine2
             break;
         case 'x':
+            const xLine1 = new makerjs.paths.Line([unitSize / -2, unitSize / -2], [unitSize / 2, unitSize / 2])
+            const xLine2 = new makerjs.paths.Line([unitSize / -2, unitSize / 2], [unitSize / 2, unitSize / -2])
+            iParticlePaths['illum_particle_0'] = xLine1
+            iParticlePaths['illum_particle_1'] = xLine2
             break;
         case 'square':
+            const sq = new makerjs.models.Square(unitSize)
+            makerjs.model.center(sq)
+            iParticleModels['illum_particle_0'] = sq
             break;
         case 'diamond':
+            const diam = new makerjs.models.Square(unitSize)
+            makerjs.model.center(diam)
+            makerjs.model.rotate(diam, 45)
+            iParticleModels['illum_particle_0'] = diam
             break;
         case 'star':
+            // more like asterisk, but hey
+            const starLine1 = new makerjs.paths.Line([diametre / -2, 0], [diametre / 2, 0])
+            const starLine2 = new makerjs.paths.Line([diametre / -2, 0], [diametre / 2, 0])
+            makerjs.path.rotate(starLine2, 60)
+            const starLine3 = new makerjs.paths.Line([diametre / -2, 0], [diametre / 2, 0])
+            makerjs.path.rotate(starLine3, -60)
+            iParticlePaths['illum_particle_0'] = starLine1
+            iParticlePaths['illum_particle_1'] = starLine2
+            iParticlePaths['illum_particle_2'] = starLine3
             break;
         case 'circle':
         default:
+            iParticlePaths['illum_particle_0'] = {
+                type: 'circle',
+                origin: [0, 0],
+                radius
+            }
             break;
     }
 
-    return particlePaths
+    const particleModel: makerjs.IModel = {
+        paths: iParticlePaths,
+        models: iParticleModels,
+    }
+
+    return particleModel
 }
 
 
@@ -212,9 +251,22 @@ export const drawIlluminationParticleGrid = (
  * @param height - height of illumination background
  * @param capitalChar - makerjs model of capital letter
  * @param capitalPadding - padding between capital letter and background edge
+ * @param particleType
+ * @param particleRadius
+ * @param gridType
+ * @param gridUnitSize
  * @returns various model layers of the illuminated capital
  */
-export const renderIlluminatedCapital = (width: number, height: number, capitalChar: makerjs.models.Text, capitalPadding: number) => {
+export const renderIlluminatedCapital = (
+    width: number,
+    height: number,
+    capitalChar: makerjs.models.Text,
+    capitalPadding: number,
+    particleType = 'cross',
+    particleRadius = 4,
+    gridType = 'loose',
+    gridUnitSize = 20,
+) => {
     const capitalCharMeasurements = makerjs.measure.modelExtents(capitalChar)
     const capitalCharWidth = capitalCharMeasurements?.width || 0
     const capitalCharHeight = capitalCharMeasurements?.height || 0
@@ -234,11 +286,23 @@ export const renderIlluminatedCapital = (width: number, height: number, capitalC
     makerjs.model.move(border, capitalBackgroundAdjust);
 
     // Setting up pattern
+    const illuminationGridData = setupIlluminationGrid(width, height, gridUnitSize)
+    const illuminationGrid = drawIlluminationGrid(width, height, illuminationGridData, gridType)
+
+    let illuminationParticleModels: Record<string, makerjs.IModel> = {}
+    if (particleType != 'none') {
+        const illuminationParticle = drawIlluminationParticle(particleType, particleRadius)
+        const illuminationParticles = drawIlluminationParticleGrid(illuminationGridData, illuminationParticle)
+        illuminationParticles.forEach((iPart, idx) => {
+            illuminationParticleModels[`illum_particle_${idx}`] = iPart
+        })
+    }
+
     const pattern = {
         paths: {
-            '0': new makerjs.paths.Line([0, 0], [width, height]),
-            '1': new makerjs.paths.Line([0, height], [width, 0]),
-        }
+            ...illuminationGrid.paths,
+        },
+        models: illuminationParticleModels
     }
     makerjs.model.move(pattern, capitalBackgroundAdjust);
 
