@@ -39,6 +39,7 @@ export async function renderSvg(state: any) {
       particleRadius,
       gridType,
       gridUnitSize,
+      tracking,
     } = state;
 
     let font: any;
@@ -105,7 +106,8 @@ export async function renderSvg(state: any) {
 
         // Set up rest of first line
         const choppedLine = line.slice(1);
-        const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning });
+        // @ts-ignore
+        const choppedLineModel = new makerjs.models.Text(font, choppedLine, size, union, false, accuracy, { kerning, tracking });
         const choppedLineAdjust = [
           capitalBackgroundWidth + capitalMargin,
           0
@@ -127,8 +129,8 @@ export async function renderSvg(state: any) {
       } else {
         //------------------------------
         // Regular text lines
-
-        lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning });
+        // @ts-ignore
+        lineModel = new makerjs.models.Text(font, line, size, union, false, accuracy, { kerning, tracking });
         const yOffset = -lineIndex * size * lineHeight;
         makerjs.model.move(lineModel, [0, yOffset]);
       }

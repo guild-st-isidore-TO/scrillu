@@ -36,6 +36,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     particleRadius,
     gridType,
     gridUnitSize,
+    tracking,
   } = state;
 
   const fontVariants = fontList && fontFamily
@@ -157,6 +158,17 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               onChange={(e) => setState(prev => ({ ...prev, lineHeight: Number(e.target.value) }))}
               step="0.1"
               min="0.1"
+            />
+          </label>
+          <label>
+            Tracking:
+            <input
+              type="number"
+              id="input-tracking"
+              value={tracking}
+              onChange={(e) => setState(prev => ({ ...prev, tracking: Number(e.target.value) }))}
+              step="0.5"
+              min="0.5"
             />
           </label>
 
