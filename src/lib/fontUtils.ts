@@ -162,9 +162,6 @@ export async function renderSvg(state: any) {
     layerOptions['3'].fill = filled3 ? fill3 : undefined
     layerOptions['3'].strokeWidth = strokeWidth3
 
-    console.log(state)
-    console.log(layerOptions)
-
     const svg = makerjs.exporter.toSVG(containerModel, {
       fillRule: fillRule ? fillRule : undefined,
       scalingStroke: false,
