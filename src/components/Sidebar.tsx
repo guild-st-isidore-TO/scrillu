@@ -41,6 +41,8 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     fill3,
     strokeWidth3,
     fillRule,
+    capitalMarginFactor,
+    capitalPaddingFactor,
     particleType,
     particleRadius,
     gridType,
@@ -239,6 +241,32 @@ export default function Sidebar({ state, setState }: SidebarProps) {
       <details>
         <summary>Illumination</summary>
         <div>
+          <label>
+            Capital Margin Factor:
+            <span title="Illumination margin, as proportion of font size">ℹ️</span>:
+            <input
+              type="number"
+              id="input-capital-margin-factor"
+              value={capitalMarginFactor}
+              onChange={(e) => setState(prev => ({ ...prev, capitalMarginFactor: Number(e.target.value) }))}
+              step="0.01"
+              min="0.1"
+            />
+          </label>
+
+          <label>
+            Capital Padding Factor:
+            <span title="Illumination padding, as proportion of font size">ℹ️</span>:
+            <input
+              type="number"
+              id="input-capital-padding-factor"
+              value={capitalPaddingFactor}
+              onChange={(e) => setState(prev => ({ ...prev, capitalPaddingFactor: Number(e.target.value) }))}
+              step="0.01"
+              min="0.1"
+            />
+          </label>
+
           <label>
             Particle Type:
             <select

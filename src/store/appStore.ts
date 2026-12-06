@@ -64,6 +64,8 @@ export interface AppState {
   svgOutput: string;
   dxfOutput: string;
   errorMessage: string;
+  capitalMarginFactor: number;
+  capitalPaddingFactor: number;
   particleType: string;
   particleRadius: number;
   gridType: string;
@@ -103,6 +105,8 @@ export const defaultState: AppState = {
   svgOutput: '',
   dxfOutput: '',
   errorMessage: '',
+  capitalMarginFactor: 0.125,
+  capitalPaddingFactor: 0.2,
   particleType: 'cross',
   particleRadius: 4,
   gridType: 'loose' as GridType,

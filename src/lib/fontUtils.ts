@@ -42,6 +42,8 @@ export async function renderSvg(state: any) {
       fill3,
       strokeWidth3,
       fillRule,
+      capitalMarginFactor,
+      capitalPaddingFactor,
       particleType,
       particleRadius,
       gridType,
@@ -72,8 +74,8 @@ export async function renderSvg(state: any) {
     const containerModel: any = { models: {} };
 
     const capitalSize = size * 1.375
-    const capitalMargin = size / 8
-    const capitalPadding = size * 0.2
+    const capitalMargin = size * capitalMarginFactor
+    const capitalPadding = size * capitalPaddingFactor
     const accuracy = parseFloat(bezierAccuracy) || undefined;
 
     let lineModel = null
@@ -95,10 +97,6 @@ export async function renderSvg(state: any) {
         // Set up capital background
         const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
         const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
-        // const particleType = 'cross'
-        // const particleRadius = 4
-        // const gridType = 'loose'
-        // const gridUnitSize = 20
 
         const capitalBackground = renderIlluminatedCapital(
           capitalBackgroundWidth,
@@ -110,7 +108,7 @@ export async function renderSvg(state: any) {
           gridType,
           gridUnitSize,
         )
-        
+
         // Set up rest of first line
         const choppedLine = line.slice(1);
         // @ts-ignore
@@ -151,15 +149,15 @@ export async function renderSvg(state: any) {
     layerOptions['0'].stroke = stroke0
     layerOptions['0'].fill = filled0 ? fill0 : undefined
     layerOptions['0'].strokeWidth = strokeWidth0
-    
+
     layerOptions['1'].stroke = stroke1
     layerOptions['1'].fill = filled1 ? fill1 : undefined
     layerOptions['1'].strokeWidth = strokeWidth1
-    
+
     layerOptions['2'].stroke = stroke2
     layerOptions['2'].fill = filled2 ? fill2 : undefined
     layerOptions['2'].strokeWidth = strokeWidth2
-    
+
     layerOptions['3'].stroke = stroke3
     layerOptions['3'].fill = filled3 ? fill3 : undefined
     layerOptions['3'].strokeWidth = strokeWidth3
@@ -168,9 +166,6 @@ export async function renderSvg(state: any) {
     console.log(layerOptions)
 
     const svg = makerjs.exporter.toSVG(containerModel, {
-      // fill: filled ? fill0 : undefined,
-      // stroke: stroke0 ? stroke0 : undefined,
-      // strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
       scalingStroke: false,
       layerOptions: layerOptions,

@@ -48,6 +48,8 @@ export default function App() {
     state.fill3,
     state.strokeWidth3,
     state.fillRule,
+    state.capitalMarginFactor,
+    state.capitalPaddingFactor,
     state.particleType,
     state.particleRadius,
     state.gridType,
