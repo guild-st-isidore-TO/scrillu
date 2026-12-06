@@ -111,7 +111,7 @@ export const setupIlluminationGrid = (
  * @param width - width of the area to be decorated
  * @param height - height of the area to be decorated
  * @param gridData - illumination grid data
- * @param mode - grid mode ('loose' | 'tight')
+ * @param mode - grid mode ('none' | 'loose' | 'tight')
  * @returns makerjs model paths
  */
 export const drawIlluminationGrid = (
@@ -122,28 +122,31 @@ export const drawIlluminationGrid = (
 ) => {
     const iGridPaths: Record<string, makerjs.paths.Line> = {}
 
-    gridData.primaryGridXCoords.forEach((pgxCoord, pgxCoordIdx) => {
-        const startPt = [pgxCoord, 0]
-        const endPt = [pgxCoord, height]
-        iGridPaths[`illum_grid_line_pgx${pgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
-    })
-    gridData.primaryGridYCoords.forEach((pgyCoord, pgyCoordIdx) => {
-        const startPt = [0, pgyCoord]
-        const endPt = [width, pgyCoord]
-        iGridPaths[`illum_grid_line_pgy${pgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
-    })
+    if (mode != 'none') {
 
-    if (mode === 'tight') {
-        gridData.secondaryGridXCoords.forEach((sgxCoord, sgxCoordIdx) => {
-            const startPt = [sgxCoord, 0]
-            const endPt = [sgxCoord, height]
-            iGridPaths[`illum_grid_line_sgx${sgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+        gridData.primaryGridXCoords.forEach((pgxCoord, pgxCoordIdx) => {
+            const startPt = [pgxCoord, 0]
+            const endPt = [pgxCoord, height]
+            iGridPaths[`illum_grid_line_pgx${pgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
         })
-        gridData.secondaryGridYCoords.forEach((sgyCoord, sgyCoordIdx) => {
-            const startPt = [0, sgyCoord]
-            const endPt = [width, sgyCoord]
-            iGridPaths[`illum_grid_line_sgy${sgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+        gridData.primaryGridYCoords.forEach((pgyCoord, pgyCoordIdx) => {
+            const startPt = [0, pgyCoord]
+            const endPt = [width, pgyCoord]
+            iGridPaths[`illum_grid_line_pgy${pgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
         })
+
+        if (mode === 'tight') {
+            gridData.secondaryGridXCoords.forEach((sgxCoord, sgxCoordIdx) => {
+                const startPt = [sgxCoord, 0]
+                const endPt = [sgxCoord, height]
+                iGridPaths[`illum_grid_line_sgx${sgxCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+            })
+            gridData.secondaryGridYCoords.forEach((sgyCoord, sgyCoordIdx) => {
+                const startPt = [0, sgyCoord]
+                const endPt = [width, sgyCoord]
+                iGridPaths[`illum_grid_line_sgy${sgyCoordIdx}`] = new makerjs.paths.Line(startPt, endPt)
+            })
+        }
     }
 
     const illuminationGrid: makerjs.IModel = {

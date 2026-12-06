@@ -3,6 +3,8 @@ import React, { useMemo } from 'react';
 import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
 import { ExternalLink } from 'lucide-react';
+import { scrilluLayerOptions, type GridType } from '../store/appStore';
+import LayerInputs, { type LayerInputValues } from './LayerInputs';
 
 interface SidebarProps {
   state: any;
@@ -20,18 +22,27 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     lineHeight,
     union,
     kerning,
-    filled,
     bezierAccuracy,
     dxfUnits,
     stroke0,
+    filled0,
     fill0,
+    strokeWidth0,
     stroke1,
+    filled1,
     fill1,
+    strokeWidth1,
     stroke2,
+    filled2,
+    fill2,
+    strokeWidth2,
     stroke3,
+    filled3,
     fill3,
-    strokeWidth,
+    strokeWidth3,
     fillRule,
+    capitalMarginFactor,
+    capitalPaddingFactor,
     particleType,
     particleRadius,
     gridType,
@@ -68,6 +79,48 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     if (fileInput) fileInput.value = '';
     setState(prev => ({ ...prev, customFont: undefined }));
   };
+
+  const handleLayerDetailChange = (layerKey: string, detailType: string, newVal: string | boolean) => {
+    const controlKeys: Record<string, string> = {
+      stroke: `stroke${layerKey}`,
+      filled: `filled${layerKey}`,
+      fill: `fill${layerKey}`,
+      strokeWidth: `strokeWidth${layerKey}`,
+    }
+
+    const nState: Record<string, string | boolean> = {}
+    nState[controlKeys[detailType]] = newVal
+
+    setState(prev => ({ ...prev, ...nState }));
+  }
+
+  // Set up layer inputs
+  const layerDetails = []
+  for (const [layerKey, layerValues] of Object.entries(scrilluLayerOptions)) {
+    const inputStrokeKey = `stroke${layerKey}`
+    const inputFilledKey = `filled${layerKey}`
+    const inputFillKey = `fill${layerKey}`
+    const inputStrokeWidthKey = `strokeWidth${layerKey}`
+
+    const inputStroke = state[inputStrokeKey]
+    const inputFilled = state[inputFilledKey]
+    const inputFill = state[inputFillKey]
+    const inputStrokeWidth = state[inputStrokeWidthKey]
+
+    const inputDetails = {
+      stroke: inputStroke,
+      filled: inputFilled,
+      fill: inputFill,
+      strokeWidth: inputStrokeWidth,
+    }
+
+    const layerDetailInputs = <LayerInputs
+      layerKey={layerKey}
+      inputValues={inputDetails}
+      onChange={handleLayerDetailChange}
+    />
+    layerDetails.push(layerDetailInputs)
+  }
 
   return (
     <aside>
@@ -185,148 +238,92 @@ export default function Sidebar({ state, setState }: SidebarProps) {
         </div>
       </details>
 
-      <details open>
-        <summary>Stroke</summary>
+      <details>
+        <summary>Illumination</summary>
         <div>
           <label>
-            Stroke color 0:
+            Capital Margin Factor:
+            <span title="Illumination margin, as proportion of font size">ℹ️</span>:
             <input
-              type="color"
-              id="input-stroke"
-              value={stroke0}
-              onChange={(e) => setState(prev => ({ ...prev, stroke0: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke0}
-              onChange={(e) => setState(prev => ({ ...prev, stroke0: e.target.value }))}
-              placeholder="#000000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Stroke color 1:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke1}
-              onChange={(e) => setState(prev => ({ ...prev, stroke1: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke1}
-              onChange={(e) => setState(prev => ({ ...prev, stroke1: e.target.value }))}
-              placeholder="#aa0000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Stroke color 2:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke2}
-              onChange={(e) => setState(prev => ({ ...prev, stroke2: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke2}
-              onChange={(e) => setState(prev => ({ ...prev, stroke2: e.target.value }))}
-              placeholder="#00ff00"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Stroke color 3:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke3}
-              onChange={(e) => setState(prev => ({ ...prev, stroke3: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke3}
-              onChange={(e) => setState(prev => ({ ...prev, stroke3: e.target.value }))}
-              placeholder="#0000ff"
-              style={{ marginLeft: '8px', width: '80px' }}
+              type="number"
+              id="input-capital-margin-factor"
+              value={capitalMarginFactor}
+              onChange={(e) => setState(prev => ({ ...prev, capitalMarginFactor: Number(e.target.value) }))}
+              step="0.01"
+              min="0.1"
             />
           </label>
 
           <label>
-            Stroke Width:
+            Capital Padding Factor:
+            <span title="Illumination padding, as proportion of font size">ℹ️</span>:
             <input
-              type="text"
-              id="input-stroke-width"
-              value={strokeWidth}
-              onChange={(e) => setState(prev => ({ ...prev, strokeWidth: e.target.value }))}
+              type="number"
+              id="input-capital-padding-factor"
+              value={capitalPaddingFactor}
+              onChange={(e) => setState(prev => ({ ...prev, capitalPaddingFactor: Number(e.target.value) }))}
+              step="0.01"
+              min="0.1"
+            />
+          </label>
+
+          <label>
+            Particle Type:
+            <select
+              id="input-particle-type"
+              value={particleType}
+              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value }))}
+            >
+              <option value="none">none</option>
+              <option value="cross">cross</option>
+              <option value="x">x</option>
+              <option value="square">square</option>
+              <option value="diamond">diamond</option>
+              <option value="star">star</option>
+              <option value="circle">circle</option>
+            </select>
+          </label>
+
+          <label>
+            Particle Radius:
+            <input
+              type="number"
+              id="input-particle-radius"
+              value={particleRadius}
+              onChange={(e) => setState(prev => ({ ...prev, particleRadius: Number(e.target.value) }))}
+            />
+          </label>
+
+          <label>
+            Grid Type:
+            <select
+              id="input-grid-type"
+              value={gridType}
+              onChange={(e) => setState(prev => ({ ...prev, gridType: e.target.value as GridType }))}
+            >
+              <option value="loose">loose</option>
+              <option value="tight">tight</option>
+              <option value="none">none</option>
+            </select>
+          </label>
+
+          <label>
+            Grid Unit Size:
+            <input
+              type="number"
+              id="input-grid-unit-size"
+              value={gridUnitSize}
+              onChange={(e) => setState(prev => ({ ...prev, gridUnitSize: Number(e.target.value) }))}
             />
           </label>
         </div>
       </details>
 
-      <details open>
-        <summary>Fill</summary>
+      {layerDetails}
+
+      <details>
+        <summary>Options</summary>
         <div>
-          <label>
-            fill:
-            <input
-              type="checkbox"
-              id="input-filled"
-              checked={filled}
-              onChange={(e) => setState(prev => ({ ...prev, filled: e.target.checked }))}
-            />
-          </label>
-
-          <label>
-            Fill color 0:
-            <input
-              type="color"
-              id="input-fill-0"
-              value={fill0}
-              onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={fill0}
-              onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
-              placeholder="#000000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Fill color 1:
-            <input
-              type="color"
-              id="input-fill-1"
-              value={fill1}
-              onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={fill1}
-              onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
-              placeholder="#ff0000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Fill color 3:
-            <input
-              type="color"
-              id="input-fill-3"
-              value={fill3}
-              onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={fill3}
-              onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
-              placeholder="#000000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-
           <label>
             Fill rule:
             <select
@@ -338,12 +335,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               <option value="nonzero">nonzero</option>
             </select>
           </label>
-        </div>
-      </details>
 
-      <details>
-        <summary>Options</summary>
-        <div>
           <label>
             union:
             <input
@@ -383,61 +375,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
           </label>
         </div>
       </details>
-
-      <details>
-        <summary>Illumination</summary>
-        <div>
-          <label>
-            Particle Type:
-            <select
-              id="input-particle-type"
-              value={particleType}
-              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value}))}
-            >
-              <option value="none">none</option>
-              <option value="cross">cross</option>
-              <option value="x">x</option>
-              <option value="square">square</option>
-              <option value="diamond">diamond</option>
-              <option value="star">star</option>
-              <option value="circle">circle</option>
-            </select>
-          </label>
-
-          <label>
-            Particle Radius:
-            <input
-              type="number"
-              id="input-particle-radius"
-              value={particleRadius}
-              onChange={(e) => setState(prev => ({ ...prev, particleRadius: Number(e.target.value) }))}
-            />
-          </label>
-
-          <label>
-            Grid Type:
-            <select
-              id="input-grid-type"
-              value={gridType}
-              onChange={(e) => setState(prev => ({ ...prev, gridType: e.target.value as 'loose' | 'tight' }))}
-            >
-              <option value="loose">loose</option>
-              <option value="tight">tight</option>
-            </select>
-          </label>
-
-          <label>
-            Grid Unit Size:
-            <input
-              type="number"
-              id="input-grid-unit-size"
-              value={gridUnitSize}
-              onChange={(e) => setState(prev => ({ ...prev, gridUnitSize: Number(e.target.value) }))}
-            />
-          </label>
-        </div>
-      </details>
-
     </aside >
   );
 }

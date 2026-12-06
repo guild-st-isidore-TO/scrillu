@@ -22,19 +22,28 @@ export async function renderSvg(state: any) {
       size,
       lineHeight,
       union,
-      filled,
       kerning,
       bezierAccuracy,
       dxfUnits,
       stroke0,
+      filled0,
       fill0,
+      strokeWidth0,
       stroke1,
+      filled1,
       fill1,
+      strokeWidth1,
       stroke2,
+      filled2,
+      fill2,
+      strokeWidth2,
       stroke3,
+      filled3,
       fill3,
-      strokeWidth,
+      strokeWidth3,
       fillRule,
+      capitalMarginFactor,
+      capitalPaddingFactor,
       particleType,
       particleRadius,
       gridType,
@@ -65,8 +74,8 @@ export async function renderSvg(state: any) {
     const containerModel: any = { models: {} };
 
     const capitalSize = size * 1.375
-    const capitalMargin = size / 8
-    const capitalPadding = size * 0.2
+    const capitalMargin = size * capitalMarginFactor
+    const capitalPadding = size * capitalPaddingFactor
     const accuracy = parseFloat(bezierAccuracy) || undefined;
 
     let lineModel = null
@@ -88,10 +97,6 @@ export async function renderSvg(state: any) {
         // Set up capital background
         const capitalBackgroundWidth = capitalCharWidth + (capitalPadding * 2)
         const capitalBackgroundHeight = capitalCharHeight + (capitalPadding * 2)
-        // const particleType = 'cross'
-        // const particleRadius = 4
-        // const gridType = 'loose'
-        // const gridUnitSize = 20
 
         const capitalBackground = renderIlluminatedCapital(
           capitalBackgroundWidth,
@@ -117,13 +122,13 @@ export async function renderSvg(state: any) {
 
         // Create first line model from capital and chopped text
         containerModel.models[`capital_bg`] = capitalBackground.background
-        containerModel.models[`capital_bg`].layer = '1-illum-background'
+        containerModel.models[`capital_bg`].layer = '1'
 
         containerModel.models[`capital_pattern`] = capitalBackground.pattern
-        containerModel.models[`capital_pattern`].layer = '2-illum-pattern'
+        containerModel.models[`capital_pattern`].layer = '2'
 
         containerModel.models[`capital_letter`] = capitalBackground.character
-        containerModel.models[`capital_letter`].layer = '3-illum-letter'
+        containerModel.models[`capital_letter`].layer = '3'
 
         lineModel = choppedLineModel
       } else {
@@ -136,23 +141,28 @@ export async function renderSvg(state: any) {
       }
 
       containerModel.models[`line_${lineIndex}`] = lineModel;
-      containerModel.models[`line_${lineIndex}`].layer = '0-text';
+      containerModel.models[`line_${lineIndex}`].layer = '0';
     });
 
     const layerOptions = { ...scrilluLayerOptions }
 
-    layerOptions['0-text'].stroke = stroke0
-    layerOptions['0-text'].fill = filled ? fill0 : undefined
-    layerOptions['1-illum-background'].stroke = stroke1
-    layerOptions['1-illum-background'].fill = filled ? fill1 : undefined
-    layerOptions['2-illum-pattern'].stroke = stroke2
-    layerOptions['3-illum-letter'].stroke = stroke3
-    layerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
+    layerOptions['0'].stroke = stroke0
+    layerOptions['0'].fill = filled0 ? fill0 : undefined
+    layerOptions['0'].strokeWidth = strokeWidth0
+
+    layerOptions['1'].stroke = stroke1
+    layerOptions['1'].fill = filled1 ? fill1 : undefined
+    layerOptions['1'].strokeWidth = strokeWidth1
+
+    layerOptions['2'].stroke = stroke2
+    layerOptions['2'].fill = filled2 ? fill2 : undefined
+    layerOptions['2'].strokeWidth = strokeWidth2
+
+    layerOptions['3'].stroke = stroke3
+    layerOptions['3'].fill = filled3 ? fill3 : undefined
+    layerOptions['3'].strokeWidth = strokeWidth3
 
     const svg = makerjs.exporter.toSVG(containerModel, {
-      fill: filled ? fill0 : undefined,
-      stroke: stroke0 ? stroke0 : undefined,
-      strokeWidth: strokeWidth ? strokeWidth : undefined,
       fillRule: fillRule ? fillRule : undefined,
       scalingStroke: false,
       layerOptions: layerOptions,
