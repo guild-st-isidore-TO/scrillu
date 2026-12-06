@@ -75,6 +75,20 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     setState(prev => ({ ...prev, customFont: undefined }));
   };
 
+  const handleLayerDetailChange = (layerKey: string, detailType: string, newVal: string) => {
+    const controlKeys: Record<string, string> = {
+      stroke: `stroke${layerKey}`,
+      filled: `filled${layerKey}`,
+      fill: `fill${layerKey}`,
+      strokeWidth: `strokeWidth${layerKey}`,
+    }
+
+    const nState: Record<string, string> = {}
+    nState[controlKeys[detailType]] = newVal
+
+    setState(prev => ({ ...prev, ...nState }));
+  }
+
   // Set up layer inputs
   const layerDetails = []
   for (const [layerKey, layerValues] of Object.entries(scrilluLayerOptions)) {
@@ -85,7 +99,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     const layerDetailInputs = <LayerInputs
       layerKey={layerKey}
       inputValues={inputVals}
-      setState={setState}
+      onChange={handleLayerDetailChange}
     />
     layerDetails.push(layerDetailInputs)
   }
