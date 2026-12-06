@@ -1,26 +1,30 @@
-type FillRule = 'nonzero' | 'evenodd';
-type GridType = 'loose' | 'tight';
+export type FillRule = 'nonzero' | 'evenodd';
+export type GridType = 'none' | 'loose' | 'tight';
 
 export const scrilluLayerOptions = {
   '0': {
+    label: 'Text',
     className: '0-text',
     stroke: '#000000',
     fill: '#000000',
     strokeWidth: '0.25mm',
   },
   '1': {
+    label: 'Illum. B/G',
     className: '1-illum-background',
     stroke: '#aa0000',
     fill: '#ff0000',
     strokeWidth: '0.25mm',
   },
   '2': {
+    label: 'Illum. Pattern',
     className: '2-illum-pattern',
     stroke: '#00ff00',
     fill: '#00ff00',
     strokeWidth: '0.25mm',
   },
   '3': {
+    label: 'Illum. Letter',
     className: '3-illum-letter',
     stroke: '#0000ff',
     fill: '#0000aa',

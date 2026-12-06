@@ -1,3 +1,5 @@
+import { scrilluLayerOptions } from "../store/appStore";
+
 export interface LayerInputValues {
     stroke: string;
     filled: boolean;
@@ -14,7 +16,8 @@ interface LayerInputsProps {
 export default function LayerInputs({ layerKey, inputValues, onChange }: LayerInputsProps) {
     return (
         <details key={`layer-details-${layerKey}`}>
-            <summary>Layer {layerKey}</summary>
+            {/* @ts-ignore */}
+            <summary>Layer {layerKey} - {scrilluLayerOptions[layerKey].label}</summary>
             <div>
                 <label>
                     Stroke color {layerKey}:

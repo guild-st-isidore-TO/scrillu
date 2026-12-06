@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
 import { ExternalLink } from 'lucide-react';
-import { scrilluLayerOptions } from '../store/appStore';
+import { scrilluLayerOptions, type GridType } from '../store/appStore';
 import LayerInputs, { type LayerInputValues } from './LayerInputs';
 
 interface SidebarProps {
@@ -39,6 +39,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     stroke3,
     filled3,
     fill3,
+    strokeWidth3,
     fillRule,
     particleType,
     particleRadius,
@@ -235,6 +236,61 @@ export default function Sidebar({ state, setState }: SidebarProps) {
         </div>
       </details>
 
+      <details>
+        <summary>Illumination</summary>
+        <div>
+          <label>
+            Particle Type:
+            <select
+              id="input-particle-type"
+              value={particleType}
+              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value }))}
+            >
+              <option value="none">none</option>
+              <option value="cross">cross</option>
+              <option value="x">x</option>
+              <option value="square">square</option>
+              <option value="diamond">diamond</option>
+              <option value="star">star</option>
+              <option value="circle">circle</option>
+            </select>
+          </label>
+
+          <label>
+            Particle Radius:
+            <input
+              type="number"
+              id="input-particle-radius"
+              value={particleRadius}
+              onChange={(e) => setState(prev => ({ ...prev, particleRadius: Number(e.target.value) }))}
+            />
+          </label>
+
+          <label>
+            Grid Type:
+            <select
+              id="input-grid-type"
+              value={gridType}
+              onChange={(e) => setState(prev => ({ ...prev, gridType: e.target.value as GridType }))}
+            >
+              <option value="loose">loose</option>
+              <option value="tight">tight</option>
+              <option value="none">none</option>
+            </select>
+          </label>
+
+          <label>
+            Grid Unit Size:
+            <input
+              type="number"
+              id="input-grid-unit-size"
+              value={gridUnitSize}
+              onChange={(e) => setState(prev => ({ ...prev, gridUnitSize: Number(e.target.value) }))}
+            />
+          </label>
+        </div>
+      </details>
+
       {layerDetails}
 
       <details>
@@ -291,61 +347,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
           </label>
         </div>
       </details>
-
-      <details>
-        <summary>Illumination</summary>
-        <div>
-          <label>
-            Particle Type:
-            <select
-              id="input-particle-type"
-              value={particleType}
-              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value }))}
-            >
-              <option value="none">none</option>
-              <option value="cross">cross</option>
-              <option value="x">x</option>
-              <option value="square">square</option>
-              <option value="diamond">diamond</option>
-              <option value="star">star</option>
-              <option value="circle">circle</option>
-            </select>
-          </label>
-
-          <label>
-            Particle Radius:
-            <input
-              type="number"
-              id="input-particle-radius"
-              value={particleRadius}
-              onChange={(e) => setState(prev => ({ ...prev, particleRadius: Number(e.target.value) }))}
-            />
-          </label>
-
-          <label>
-            Grid Type:
-            <select
-              id="input-grid-type"
-              value={gridType}
-              onChange={(e) => setState(prev => ({ ...prev, gridType: e.target.value as 'loose' | 'tight' }))}
-            >
-              <option value="loose">loose</option>
-              <option value="tight">tight</option>
-            </select>
-          </label>
-
-          <label>
-            Grid Unit Size:
-            <input
-              type="number"
-              id="input-grid-unit-size"
-              value={gridUnitSize}
-              onChange={(e) => setState(prev => ({ ...prev, gridUnitSize: Number(e.target.value) }))}
-            />
-          </label>
-        </div>
-      </details>
-
     </aside >
   );
 }

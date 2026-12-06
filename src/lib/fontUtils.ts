@@ -40,6 +40,7 @@ export async function renderSvg(state: any) {
       stroke3,
       filled3,
       fill3,
+      strokeWidth3,
       fillRule,
       particleType,
       particleRadius,
@@ -149,14 +150,19 @@ export async function renderSvg(state: any) {
 
     layerOptions['0'].stroke = stroke0
     layerOptions['0'].fill = filled0 ? fill0 : undefined
-
+    layerOptions['0'].strokeWidth = strokeWidth0
+    
     layerOptions['1'].stroke = stroke1
     layerOptions['1'].fill = filled1 ? fill1 : undefined
-
+    layerOptions['1'].strokeWidth = strokeWidth1
+    
     layerOptions['2'].stroke = stroke2
-
+    layerOptions['2'].fill = filled2 ? fill2 : undefined
+    layerOptions['2'].strokeWidth = strokeWidth2
+    
     layerOptions['3'].stroke = stroke3
     layerOptions['3'].fill = filled3 ? fill3 : undefined
+    layerOptions['3'].strokeWidth = strokeWidth3
 
     console.log(state)
     console.log(layerOptions)
