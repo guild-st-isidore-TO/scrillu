@@ -141,16 +141,16 @@ export async function renderSvg(state: any) {
 
     const layerOptions = { ...scrilluLayerOptions }
 
-    layerOptions['0-text'].stroke = stroke0
-    layerOptions['0-text'].fill = filled ? fill0 : undefined
+    layerOptions['0'].stroke = stroke0
+    layerOptions['0'].fill = filled ? fill0 : undefined
 
-    layerOptions['1-illum-background'].stroke = stroke1
-    layerOptions['1-illum-background'].fill = filled ? fill1 : undefined
+    layerOptions['1'].stroke = stroke1
+    layerOptions['1'].fill = filled ? fill1 : undefined
 
-    layerOptions['2-illum-pattern'].stroke = stroke2
+    layerOptions['2'].stroke = stroke2
 
-    layerOptions['3-illum-letter'].stroke = stroke3
-    layerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
+    layerOptions['3'].stroke = stroke3
+    layerOptions['3'].fill = filled ? fill3 : undefined
 
     const svg = makerjs.exporter.toSVG(containerModel, {
       fill: filled ? fill0 : undefined,

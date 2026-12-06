@@ -3,6 +3,7 @@ import React, { useMemo } from 'react';
 import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
 import { ExternalLink } from 'lucide-react';
+import { scrilluLayerOptions } from '../store/appStore';
 
 interface SidebarProps {
   state: any;
@@ -208,54 +209,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               style={{ marginLeft: '8px', width: '80px' }}
             />
           </label>
-          <label>
-            Stroke color 1:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke1}
-              onChange={(e) => setState(prev => ({ ...prev, stroke1: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke1}
-              onChange={(e) => setState(prev => ({ ...prev, stroke1: e.target.value }))}
-              placeholder="#aa0000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Stroke color 2:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke2}
-              onChange={(e) => setState(prev => ({ ...prev, stroke2: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke2}
-              onChange={(e) => setState(prev => ({ ...prev, stroke2: e.target.value }))}
-              placeholder="#00ff00"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Stroke color 3:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke3}
-              onChange={(e) => setState(prev => ({ ...prev, stroke3: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke3}
-              onChange={(e) => setState(prev => ({ ...prev, stroke3: e.target.value }))}
-              placeholder="#0000ff"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
 
           <label>
             Stroke Width:
@@ -289,38 +242,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               type="text"
               value={fill0}
               onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
-              placeholder="#000000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Fill color 1:
-            <input
-              type="color"
-              id="input-fill-1"
-              value={fill1}
-              onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={fill1}
-              onChange={(e) => setState(prev => ({ ...prev, fill1: e.target.value }))}
-              placeholder="#ff0000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-          <label>
-            Fill color 3:
-            <input
-              type="color"
-              id="input-fill-3"
-              value={fill3}
-              onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={fill3}
-              onChange={(e) => setState(prev => ({ ...prev, fill3: e.target.value }))}
               placeholder="#000000"
               style={{ marginLeft: '8px', width: '80px' }}
             />

@@ -2,25 +2,25 @@ type FillRule = 'nonzero' | 'evenodd';
 type GridType = 'loose' | 'tight';
 
 export const scrilluLayerOptions = {
-  '0-text': {
+  '0': {
     className: '0-text',
     stroke: '#000000',
     fill: '#000000',
     strokeWidth: '0.25mm',
   },
-  '1-illum-background': {
+  '1': {
     className: '1-illum-background',
     stroke: '#aa0000',
     fill: '#ff0000',
     strokeWidth: '0.25mm',
   },
-  '2-illum-pattern': {
+  '2': {
     className: '2-illum-pattern',
     stroke: '#00ff00',
     fill: '#00ff00',
     strokeWidth: '0.25mm',
   },
-  '3-illum-letter': {
+  '3': {
     className: '3-illum-letter',
     stroke: '#0000ff',
     fill: '#0000aa',
@@ -38,19 +38,22 @@ export interface AppState {
   lineHeight: number;
   union: boolean;
   kerning: boolean;
-  filled: boolean;
   bezierAccuracy: string;
   dxfUnits: string;
   stroke0: string;
+  filled0: boolean;
   fill0: string;
   strokeWidth0: string;
   stroke1: string;
+  filled1: boolean;
   fill1: string;
   strokeWidth1: string;
   stroke2: string;
+  filled2: boolean;
   fill2: string;
   strokeWidth2: string;
   stroke3: string;
+  filled3: boolean;
   fill3: string;
   strokeWidth3: string;
   fillRule: FillRule;
@@ -74,21 +77,24 @@ export const defaultState: AppState = {
   lineHeight: 1.2,
   union: false,
   kerning: true,
-  filled: false,
   bezierAccuracy: '',
   dxfUnits: '',
-  stroke0: scrilluLayerOptions["0-text"].stroke,
-  fill0: scrilluLayerOptions["0-text"].fill,
-  strokeWidth0: scrilluLayerOptions["0-text"].strokeWidth,
-  stroke1: scrilluLayerOptions["1-illum-background"].stroke,
-  fill1: scrilluLayerOptions["1-illum-background"].fill,
-  strokeWidth1: scrilluLayerOptions["1-illum-background"].strokeWidth,
-  stroke2: scrilluLayerOptions["2-illum-pattern"].stroke,
-  fill2: scrilluLayerOptions["2-illum-pattern"].fill,
-  strokeWidth2: scrilluLayerOptions["2-illum-pattern"].strokeWidth,
-  stroke3: scrilluLayerOptions["3-illum-letter"].stroke,
-  fill3: scrilluLayerOptions["3-illum-letter"].fill,
-  strokeWidth3: scrilluLayerOptions["3-illum-letter"].strokeWidth,
+  stroke0: scrilluLayerOptions["0"].stroke,
+  filled0: false,
+  fill0: scrilluLayerOptions["0"].fill,
+  strokeWidth0: scrilluLayerOptions["0"].strokeWidth,
+  stroke1: scrilluLayerOptions["1"].stroke,
+  filled1: false,
+  fill1: scrilluLayerOptions["1"].fill,
+  strokeWidth1: scrilluLayerOptions["1"].strokeWidth,
+  stroke2: scrilluLayerOptions["2"].stroke,
+  filled2: false,
+  fill2: scrilluLayerOptions["2"].fill,
+  strokeWidth2: scrilluLayerOptions["2"].strokeWidth,
+  stroke3: scrilluLayerOptions["3"].stroke,
+  filled3: false,
+  fill3: scrilluLayerOptions["3"].fill,
+  strokeWidth3: scrilluLayerOptions["3"].strokeWidth,
   fillRule: 'evenodd' as FillRule,
   svgOutput: '',
   dxfOutput: '',
