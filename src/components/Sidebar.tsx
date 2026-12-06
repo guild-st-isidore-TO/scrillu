@@ -25,12 +25,16 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     dxfUnits,
     stroke0,
     fill0,
+    strokeWidth0,
     stroke1,
     fill1,
+    strokeWidth1,
     stroke2,
+    fill2,
+    strokeWidth2,
     stroke3,
     fill3,
-    strokeWidth,
+    strokeWidth3,
     fillRule,
     particleType,
     particleRadius,
@@ -186,7 +190,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
       </details>
 
       <details open>
-        <summary>Stroke</summary>
+        <summary>Layers</summary>
         <div>
           <label>
             Stroke color 0:
@@ -262,12 +266,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               onChange={(e) => setState(prev => ({ ...prev, strokeWidth: e.target.value }))}
             />
           </label>
-        </div>
-      </details>
-
-      <details open>
-        <summary>Fill</summary>
-        <div>
+          
           <label>
             fill:
             <input
@@ -327,6 +326,12 @@ export default function Sidebar({ state, setState }: SidebarProps) {
             />
           </label>
 
+        </div>
+      </details>
+
+      <details>
+        <summary>Options</summary>
+        <div>
           <label>
             Fill rule:
             <select
@@ -338,12 +343,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               <option value="nonzero">nonzero</option>
             </select>
           </label>
-        </div>
-      </details>
 
-      <details>
-        <summary>Options</summary>
-        <div>
           <label>
             union:
             <input
@@ -392,7 +392,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
             <select
               id="input-particle-type"
               value={particleType}
-              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value}))}
+              onChange={(e) => setState(prev => ({ ...prev, particleType: e.target.value }))}
             >
               <option value="none">none</option>
               <option value="cross">cross</option>

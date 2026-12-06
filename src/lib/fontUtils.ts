@@ -143,9 +143,12 @@ export async function renderSvg(state: any) {
 
     layerOptions['0-text'].stroke = stroke0
     layerOptions['0-text'].fill = filled ? fill0 : undefined
+
     layerOptions['1-illum-background'].stroke = stroke1
     layerOptions['1-illum-background'].fill = filled ? fill1 : undefined
+
     layerOptions['2-illum-pattern'].stroke = stroke2
+
     layerOptions['3-illum-letter'].stroke = stroke3
     layerOptions['3-illum-letter'].fill = filled ? fill3 : undefined
 

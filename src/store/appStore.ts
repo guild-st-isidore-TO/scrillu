@@ -6,20 +6,25 @@ export const scrilluLayerOptions = {
     className: '0-text',
     stroke: '#000000',
     fill: '#000000',
+    strokeWidth: '0.25mm',
   },
   '1-illum-background': {
     className: '1-illum-background',
     stroke: '#aa0000',
     fill: '#ff0000',
+    strokeWidth: '0.25mm',
   },
   '2-illum-pattern': {
     className: '2-illum-pattern',
     stroke: '#00ff00',
+    fill: '#00ff00',
+    strokeWidth: '0.25mm',
   },
   '3-illum-letter': {
     className: '3-illum-letter',
     stroke: '#0000ff',
     fill: '#0000aa',
+    strokeWidth: '0.25mm',
   },
 }
 
@@ -38,12 +43,16 @@ export interface AppState {
   dxfUnits: string;
   stroke0: string;
   fill0: string;
+  strokeWidth0: string;
   stroke1: string;
   fill1: string;
+  strokeWidth1: string;
   stroke2: string;
+  fill2: string;
+  strokeWidth2: string;
   stroke3: string;
   fill3: string;
-  strokeWidth: string;
+  strokeWidth3: string;
   fillRule: FillRule;
   svgOutput: string;
   dxfOutput: string;
@@ -70,12 +79,16 @@ export const defaultState: AppState = {
   dxfUnits: '',
   stroke0: scrilluLayerOptions["0-text"].stroke,
   fill0: scrilluLayerOptions["0-text"].fill,
+  strokeWidth0: scrilluLayerOptions["0-text"].strokeWidth,
   stroke1: scrilluLayerOptions["1-illum-background"].stroke,
   fill1: scrilluLayerOptions["1-illum-background"].fill,
+  strokeWidth1: scrilluLayerOptions["1-illum-background"].strokeWidth,
   stroke2: scrilluLayerOptions["2-illum-pattern"].stroke,
+  fill2: scrilluLayerOptions["2-illum-pattern"].fill,
+  strokeWidth2: scrilluLayerOptions["2-illum-pattern"].strokeWidth,
   stroke3: scrilluLayerOptions["3-illum-letter"].stroke,
   fill3: scrilluLayerOptions["3-illum-letter"].fill,
-  strokeWidth: '0.25mm',
+  strokeWidth3: scrilluLayerOptions["3-illum-letter"].strokeWidth,
   fillRule: 'evenodd' as FillRule,
   svgOutput: '',
   dxfOutput: '',
