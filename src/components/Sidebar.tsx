@@ -4,6 +4,7 @@ import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
 import { ExternalLink } from 'lucide-react';
 import { scrilluLayerOptions } from '../store/appStore';
+import LayerInputs from './LayerInputs';
 
 interface SidebarProps {
   state: any;
@@ -73,6 +74,21 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     if (fileInput) fileInput.value = '';
     setState(prev => ({ ...prev, customFont: undefined }));
   };
+
+  // Set up layer inputs
+  const layerDetails = []
+  for (const [layerKey, layerValues] of Object.entries(scrilluLayerOptions)) {
+    const inputVals = {
+      ...layerValues,
+      filled: 'false',
+    }
+    const layerDetailInputs = <LayerInputs
+      layerKey={layerKey}
+      inputValues={inputVals}
+      setState={setState}
+    />
+    layerDetails.push(layerDetailInputs)
+  }
 
   return (
     <aside>
@@ -190,65 +206,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
         </div>
       </details>
 
-      <details open>
-        <summary>Layers</summary>
-        <div>
-          <label>
-            Stroke color 0:
-            <input
-              type="color"
-              id="input-stroke"
-              value={stroke0}
-              onChange={(e) => setState(prev => ({ ...prev, stroke0: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={stroke0}
-              onChange={(e) => setState(prev => ({ ...prev, stroke0: e.target.value }))}
-              placeholder="#000000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-
-          <label>
-            Stroke Width:
-            <input
-              type="text"
-              id="input-stroke-width"
-              value={strokeWidth}
-              onChange={(e) => setState(prev => ({ ...prev, strokeWidth: e.target.value }))}
-            />
-          </label>
-          
-          <label>
-            fill:
-            <input
-              type="checkbox"
-              id="input-filled"
-              checked={filled}
-              onChange={(e) => setState(prev => ({ ...prev, filled: e.target.checked }))}
-            />
-          </label>
-
-          <label>
-            Fill color 0:
-            <input
-              type="color"
-              id="input-fill-0"
-              value={fill0}
-              onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
-            />
-            <input
-              type="text"
-              value={fill0}
-              onChange={(e) => setState(prev => ({ ...prev, fill0: e.target.value }))}
-              placeholder="#000000"
-              style={{ marginLeft: '8px', width: '80px' }}
-            />
-          </label>
-
-        </div>
-      </details>
+      {layerDetails}
 
       <details>
         <summary>Options</summary>

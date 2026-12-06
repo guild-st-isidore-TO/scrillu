@@ -19,61 +19,64 @@ export default function LayerInputs({ layerKey, inputValues, setState }: LayerIn
     }
 
     return (
-        <div>
-            <label>
-                Stroke color 0:
-                <input
-                    type="color"
-                    id="input-stroke"
-                    value={inputValues.stroke}
-                    onChange={(e) => setState(prev => newState(e, prev, 'stroke'))}
-                />
-                <input
-                    type="text"
-                    value={inputValues.stroke}
-                    onChange={(e) => setState(prev => newState(e, prev, 'stroke'))}
-                    placeholder="#000000"
-                    style={{ marginLeft: '8px', width: '80px' }}
-                />
-            </label>
+        <details key={`layer-details-${layerKey}`}>
+            <summary>Layer {layerKey}</summary>
+            <div>
+                <label>
+                    Stroke color {layerKey}:
+                    <input
+                        type="color"
+                        id={`input-stroke-${layerKey}`}
+                        value={inputValues.stroke}
+                        onChange={(e) => setState(prev => newState(e, prev, 'stroke'))}
+                    />
+                    <input
+                        type="text"
+                        value={inputValues.stroke}
+                        onChange={(e) => setState(prev => newState(e, prev, 'stroke'))}
+                        placeholder="#000000"
+                        style={{ marginLeft: '8px', width: '80px' }}
+                    />
+                </label>
 
-            <label>
-                Stroke Width:
-                <input
-                    type="text"
-                    id="input-stroke-width"
-                    value={inputValues.strokeWidth}
-                    onChange={(e) => setState(prev => newState(e, prev, 'strokeWidth'))}
-                />
-            </label>
+                <label>
+                    Stroke Width {layerKey}:
+                    <input
+                        type="text"
+                        id={`input-stroke-width-${layerKey}`}
+                        value={inputValues.strokeWidth}
+                        onChange={(e) => setState(prev => newState(e, prev, 'strokeWidth'))}
+                    />
+                </label>
 
-            <label>
-                fill:
-                <input
-                    type="checkbox"
-                    id="input-filled"
-                    checked={inputValues.filled === 'true'}
-                    onChange={(e) => setState(prev => newState(e, prev, 'filled'))}
-                />
-            </label>
+                <label>
+                    Fill {layerKey}:
+                    <input
+                        type="checkbox"
+                        id={`input-filled-${layerKey}`}
+                        checked={inputValues.filled === 'true'}
+                        onChange={(e) => setState(prev => newState(e, prev, 'filled'))}
+                    />
+                </label>
 
-            <label>
-                Fill color 0:
-                <input
-                    type="color"
-                    id="input-fill-0"
-                    value={inputValues.fill}
-                    onChange={(e) => setState(prev => newState(e, prev, 'fill'))}
-                />
-                <input
-                    type="text"
-                    value={inputValues.fill}
-                    onChange={(e) => setState(prev => newState(e, prev, 'fill'))}
-                    placeholder="#000000"
-                    style={{ marginLeft: '8px', width: '80px' }}
-                />
-            </label>
+                <label>
+                    Fill color {layerKey}:
+                    <input
+                        type="color"
+                        id={`input-fill-${layerKey}`}
+                        value={inputValues.fill}
+                        onChange={(e) => setState(prev => newState(e, prev, 'fill'))}
+                    />
+                    <input
+                        type="text"
+                        value={inputValues.fill}
+                        onChange={(e) => setState(prev => newState(e, prev, 'fill'))}
+                        placeholder="#000000"
+                        style={{ marginLeft: '8px', width: '80px' }}
+                    />
+                </label>
 
-        </div>
+            </div>
+        </details>
     )
 }
