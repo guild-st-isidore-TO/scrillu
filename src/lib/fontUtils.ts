@@ -109,7 +109,7 @@ export async function renderSvg(state: any) {
           gridType,
           gridUnitSize,
         )
-
+        
         // Set up rest of first line
         const choppedLine = line.slice(1);
         // @ts-ignore

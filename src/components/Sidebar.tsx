@@ -4,7 +4,7 @@ import makerjs from 'makerjs';
 import * as opentype from 'opentype.js';
 import { ExternalLink } from 'lucide-react';
 import { scrilluLayerOptions } from '../store/appStore';
-import LayerInputs from './LayerInputs';
+import LayerInputs, { type LayerInputValues } from './LayerInputs';
 
 interface SidebarProps {
   state: any;
@@ -22,21 +22,23 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     lineHeight,
     union,
     kerning,
-    filled,
     bezierAccuracy,
     dxfUnits,
     stroke0,
+    filled0,
     fill0,
     strokeWidth0,
     stroke1,
+    filled1,
     fill1,
     strokeWidth1,
     stroke2,
+    filled2,
     fill2,
     strokeWidth2,
     stroke3,
+    filled3,
     fill3,
-    strokeWidth3,
     fillRule,
     particleType,
     particleRadius,
@@ -75,7 +77,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     setState(prev => ({ ...prev, customFont: undefined }));
   };
 
-  const handleLayerDetailChange = (layerKey: string, detailType: string, newVal: string) => {
+  const handleLayerDetailChange = (layerKey: string, detailType: string, newVal: string | boolean) => {
     const controlKeys: Record<string, string> = {
       stroke: `stroke${layerKey}`,
       filled: `filled${layerKey}`,
@@ -83,7 +85,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
       strokeWidth: `strokeWidth${layerKey}`,
     }
 
-    const nState: Record<string, string> = {}
+    const nState: Record<string, string | boolean> = {}
     nState[controlKeys[detailType]] = newVal
 
     setState(prev => ({ ...prev, ...nState }));
@@ -92,13 +94,26 @@ export default function Sidebar({ state, setState }: SidebarProps) {
   // Set up layer inputs
   const layerDetails = []
   for (const [layerKey, layerValues] of Object.entries(scrilluLayerOptions)) {
-    const inputVals = {
-      ...layerValues,
-      filled: 'false',
+    const inputStrokeKey = `stroke${layerKey}`
+    const inputFilledKey = `filled${layerKey}`
+    const inputFillKey = `fill${layerKey}`
+    const inputStrokeWidthKey = `strokeWidth${layerKey}`
+
+    const inputStroke = state[inputStrokeKey]
+    const inputFilled = state[inputFilledKey]
+    const inputFill = state[inputFillKey]
+    const inputStrokeWidth = state[inputStrokeWidthKey]
+
+    const inputDetails = {
+      stroke: inputStroke,
+      filled: inputFilled,
+      fill: inputFill,
+      strokeWidth: inputStrokeWidth,
     }
+
     const layerDetailInputs = <LayerInputs
       layerKey={layerKey}
-      inputValues={inputVals}
+      inputValues={inputDetails}
       onChange={handleLayerDetailChange}
     />
     layerDetails.push(layerDetailInputs)

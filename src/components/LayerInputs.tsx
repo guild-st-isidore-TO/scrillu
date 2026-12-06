@@ -1,23 +1,17 @@
+export interface LayerInputValues {
+    stroke: string;
+    filled: boolean;
+    fill: string;
+    strokeWidth: string;
+}
+
 interface LayerInputsProps {
     layerKey: string;
-    inputValues: Record<string, string>;
-    onChange: (layerKey: string, detailType: string, newVal: string) => void;
+    inputValues: LayerInputValues;
+    onChange: (layerKey: string, detailType: string, newVal: string | boolean) => void;
 }
 
 export default function LayerInputs({ layerKey, inputValues, onChange }: LayerInputsProps) {
-    // const controlKeys: Record<string, string> = {
-    //     stroke: `stroke${layerKey}`,
-    //     filled: `filled${layerKey}`,
-    //     fill: `fill${layerKey}`,
-    //     strokeWidth: `strokeWidth${layerKey}`,
-    // }
-
-    // const newState = (e: React.ChangeEvent<HTMLInputElement>, prev: any, type: string) => {
-    //     const nState = { ...prev }
-    //     nState[controlKeys[type]] = e.target.value
-    //     return nState
-    // }
-
     return (
         <details key={`layer-details-${layerKey}`}>
             <summary>Layer {layerKey}</summary>
@@ -54,8 +48,8 @@ export default function LayerInputs({ layerKey, inputValues, onChange }: LayerIn
                     <input
                         type="checkbox"
                         id={`input-filled-${layerKey}`}
-                        checked={inputValues.filled === 'true'}
-                        onChange={(e) => onChange(layerKey, 'filled', e.target.value)}
+                        checked={inputValues.filled}
+                        onChange={(e) => onChange(layerKey, 'filled', e.target.checked)}
                     />
                 </label>
 
