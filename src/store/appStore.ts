@@ -17,17 +17,38 @@ export const scrilluLayerOptions = {
     strokeWidth: '0.25mm',
   },
   '2': {
-    label: 'Illum. Pattern',
-    className: '2-illum-pattern',
+    label: 'Illum. Pattern A',
+    className: '2-illum-pattern-a',
     stroke: '#00ff00',
     fill: '#00ff00',
     strokeWidth: '0.25mm',
   },
   '3': {
+    label: 'Illum. Pattern B',
+    className: '3-illum-pattern-b',
+    stroke: '#ec5800',
+    fill: '#ec5800',
+    strokeWidth: '0.25mm',
+  },
+  '4': {
+    label: 'Illum. Border',
+    className: '4-illum-border',
+    stroke: '#b200b2',
+    fill: '#ff00ff',
+    strokeWidth: '0.25mm',
+  },
+  '5': {
+    label: 'Letter Outline',
+    className: '5-illum-letter-outline',
+    stroke: '#00b2b2',
+    fill: '#00ffff',
+    strokeWidth: '0.25mm',
+  },
+  '6': {
     label: 'Illum. Letter',
-    className: '3-illum-letter',
-    stroke: '#0000ff',
-    fill: '#0000aa',
+    className: '6-illum-letter',
+    stroke: '#0000aa',
+    fill: '#0000ff',
     strokeWidth: '0.25mm',
   },
 }
@@ -60,6 +81,18 @@ export interface AppState {
   filled3: boolean;
   fill3: string;
   strokeWidth3: string;
+  stroke4: string;
+  filled4: boolean;
+  fill4: string;
+  strokeWidth4: string;
+  stroke5: string;
+  filled5: boolean;
+  fill5: string;
+  strokeWidth5: string;
+  stroke6: string;
+  filled6: boolean;
+  fill6: string;
+  strokeWidth6: string;
   fillRule: FillRule;
   svgOutput: string;
   dxfOutput: string;
@@ -101,6 +134,18 @@ export const defaultState: AppState = {
   filled3: false,
   fill3: scrilluLayerOptions["3"].fill,
   strokeWidth3: scrilluLayerOptions["3"].strokeWidth,
+  stroke4: scrilluLayerOptions["4"].stroke,
+  filled4: false,
+  fill4: scrilluLayerOptions["4"].fill,
+  strokeWidth4: scrilluLayerOptions["4"].strokeWidth,
+  stroke5: scrilluLayerOptions["5"].stroke,
+  filled5: false,
+  fill5: scrilluLayerOptions["5"].fill,
+  strokeWidth5: scrilluLayerOptions["5"].strokeWidth,
+  stroke6: scrilluLayerOptions["6"].stroke,
+  filled6: false,
+  fill6: scrilluLayerOptions["6"].fill,
+  strokeWidth6: scrilluLayerOptions["6"].strokeWidth,
   fillRule: 'evenodd' as FillRule,
   svgOutput: '',
   dxfOutput: '',

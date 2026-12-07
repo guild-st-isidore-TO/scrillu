@@ -24,22 +24,6 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     kerning,
     bezierAccuracy,
     dxfUnits,
-    stroke0,
-    filled0,
-    fill0,
-    strokeWidth0,
-    stroke1,
-    filled1,
-    fill1,
-    strokeWidth1,
-    stroke2,
-    filled2,
-    fill2,
-    strokeWidth2,
-    stroke3,
-    filled3,
-    fill3,
-    strokeWidth3,
     fillRule,
     capitalMarginFactor,
     capitalPaddingFactor,
@@ -115,6 +99,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     }
 
     const layerDetailInputs = <LayerInputs
+      key={`layer-inputs-${layerKey}`}
       layerKey={layerKey}
       inputValues={inputDetails}
       onChange={handleLayerDetailChange}

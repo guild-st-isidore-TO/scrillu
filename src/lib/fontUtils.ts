@@ -41,6 +41,18 @@ export async function renderSvg(state: any) {
       filled3,
       fill3,
       strokeWidth3,
+      stroke4,
+      filled4,
+      fill4,
+      strokeWidth4,
+      stroke5,
+      filled5,
+      fill5,
+      strokeWidth5,
+      stroke6,
+      filled6,
+      fill6,
+      strokeWidth6,
       fillRule,
       capitalMarginFactor,
       capitalPaddingFactor,
@@ -124,11 +136,17 @@ export async function renderSvg(state: any) {
         containerModel.models[`capital_bg`] = capitalBackground.background
         containerModel.models[`capital_bg`].layer = '1'
 
-        containerModel.models[`capital_pattern`] = capitalBackground.pattern
-        containerModel.models[`capital_pattern`].layer = '2'
+        containerModel.models[`capital_pattern_a`] = capitalBackground.patternA
+        containerModel.models[`capital_pattern_a`].layer = '2'
+
+        containerModel.models[`capital_pattern_b`] = capitalBackground.patternB
+        containerModel.models[`capital_pattern_b`].layer = '3'
+
+        containerModel.models[`capital_border`] = capitalBackground.border
+        containerModel.models[`capital_border`].layer = '4'
 
         containerModel.models[`capital_letter`] = capitalBackground.character
-        containerModel.models[`capital_letter`].layer = '3'
+        containerModel.models[`capital_letter`].layer = '6'
 
         lineModel = choppedLineModel
       } else {
@@ -161,6 +179,18 @@ export async function renderSvg(state: any) {
     layerOptions['3'].stroke = stroke3
     layerOptions['3'].fill = filled3 ? fill3 : undefined
     layerOptions['3'].strokeWidth = strokeWidth3
+
+    layerOptions['4'].stroke = stroke4
+    layerOptions['4'].fill = filled4 ? fill4 : undefined
+    layerOptions['4'].strokeWidth = strokeWidth4
+
+    layerOptions['5'].stroke = stroke5
+    layerOptions['5'].fill = filled5 ? fill5 : undefined
+    layerOptions['5'].strokeWidth = strokeWidth5
+
+    layerOptions['6'].stroke = stroke6
+    layerOptions['6'].fill = filled6 ? fill6 : undefined
+    layerOptions['6'].strokeWidth = strokeWidth6
 
     const svg = makerjs.exporter.toSVG(containerModel, {
       fillRule: fillRule ? fillRule : undefined,
