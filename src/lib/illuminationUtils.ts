@@ -322,9 +322,10 @@ export const renderIlluminatedCapital = (
     makerjs.model.moveRelative(capitalChar, capitalCharAdjust);
 
     return {
-        background: border,
+        background: { ...border },
         patternA: patternA,
         patternB: patternB,
+        border,
         character: capitalChar,
     }
 }
