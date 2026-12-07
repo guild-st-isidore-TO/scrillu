@@ -56,6 +56,7 @@ export async function renderSvg(state: any) {
       fillRule,
       capitalMarginFactor,
       capitalPaddingFactor,
+      capitalOutlineSize,
       particleType,
       particleRadius,
       gridType,
@@ -119,6 +120,7 @@ export async function renderSvg(state: any) {
           particleRadius,
           gridType,
           gridUnitSize,
+          capitalOutlineSize,
         )
 
         // Set up rest of first line

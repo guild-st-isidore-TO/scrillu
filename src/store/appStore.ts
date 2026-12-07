@@ -99,6 +99,7 @@ export interface AppState {
   errorMessage: string;
   capitalMarginFactor: number;
   capitalPaddingFactor: number;
+  capitalOutlineSize: number;
   particleType: string;
   particleRadius: number;
   gridType: string;
@@ -152,6 +153,7 @@ export const defaultState: AppState = {
   errorMessage: '',
   capitalMarginFactor: 0.125,
   capitalPaddingFactor: 0.2,
+  capitalOutlineSize: 3,
   particleType: 'cross',
   particleRadius: 4,
   gridType: 'loose' as GridType,

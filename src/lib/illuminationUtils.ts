@@ -267,6 +267,7 @@ export const renderIlluminatedCapital = (
     particleRadius = 4,
     gridType = 'loose',
     gridUnitSize = 20,
+    capitalOutlineSize = 3,
 ) => {
     const capitalCharMeasurements = makerjs.measure.modelExtents(capitalChar)
     const capitalCharWidth = capitalCharMeasurements?.width || 0
@@ -321,9 +322,8 @@ export const renderIlluminatedCapital = (
     makerjs.model.center(capitalChar)
     makerjs.model.moveRelative(capitalChar, capitalCharAdjust);
 
-    const outlineDist = 3
     const outlineJoints = 1
-    const charBorder = makerjs.model.outline(capitalChar, outlineDist, outlineJoints)
+    const charBorder = makerjs.model.outline(capitalChar, capitalOutlineSize, outlineJoints)
 
     return {
         background: { ...border },

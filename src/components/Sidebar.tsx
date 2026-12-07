@@ -27,6 +27,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     fillRule,
     capitalMarginFactor,
     capitalPaddingFactor,
+    capitalOutlineSize,
     particleType,
     particleRadius,
     gridType,
@@ -248,6 +249,18 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               value={capitalPaddingFactor}
               onChange={(e) => setState(prev => ({ ...prev, capitalPaddingFactor: Number(e.target.value) }))}
               step="0.01"
+              min="0.1"
+            />
+          </label>
+
+          <label>
+            Capital Outline Size:
+            <input
+              type="number"
+              id="input-capital-outline-size"
+              value={capitalOutlineSize}
+              onChange={(e) => setState(prev => ({ ...prev, capitalOutlineSize: Number(e.target.value) }))}
+              step="1"
               min="0.1"
             />
           </label>
