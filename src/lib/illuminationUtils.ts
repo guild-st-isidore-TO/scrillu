@@ -326,6 +326,7 @@ export const renderIlluminatedCapital = (
         patternA: patternA,
         patternB: patternB,
         border,
+        characterBorder: { ...capitalChar },
         character: capitalChar,
     }
 }

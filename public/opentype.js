@@ -22,6 +22,7 @@
 			}());
 			var codePointAt = function(position) {
 				if (this == null) {
+					console.log('ting')
 					throw TypeError();
 				}
 				var string = String(this);

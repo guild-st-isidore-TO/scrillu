@@ -133,17 +133,20 @@ export async function renderSvg(state: any) {
         makerjs.model.move(choppedLineModel, choppedLineAdjust);
 
         // Create first line model from capital and chopped text
-        containerModel.models[`capital_bg`] = capitalBackground.background
-        containerModel.models[`capital_bg`].layer = '1'
+        containerModel.models[`illum_bg`] = capitalBackground.background
+        containerModel.models[`illum_bg`].layer = '1'
 
-        containerModel.models[`capital_pattern_a`] = capitalBackground.patternA
-        containerModel.models[`capital_pattern_a`].layer = '2'
+        containerModel.models[`illum_pattern_a`] = capitalBackground.patternA
+        containerModel.models[`illum_pattern_a`].layer = '2'
 
-        containerModel.models[`capital_pattern_b`] = capitalBackground.patternB
-        containerModel.models[`capital_pattern_b`].layer = '3'
+        containerModel.models[`illum_pattern_b`] = capitalBackground.patternB
+        containerModel.models[`illum_pattern_b`].layer = '3'
 
-        containerModel.models[`capital_border`] = capitalBackground.border
-        containerModel.models[`capital_border`].layer = '4'
+        containerModel.models[`illum_border`] = capitalBackground.border
+        containerModel.models[`illum_border`].layer = '4'
+
+        containerModel.models[`capital_bg`] = capitalBackground.characterBorder
+        containerModel.models[`capital_bg`].layer = '5'
 
         containerModel.models[`capital_letter`] = capitalBackground.character
         containerModel.models[`capital_letter`].layer = '6'
@@ -209,6 +212,7 @@ export async function renderSvg(state: any) {
       errorMessage: '',
     };
   } catch (err: any) {
+    console.error(err.stack)
     return {
       errorMessage: err.toString(),
     };
