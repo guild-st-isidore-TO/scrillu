@@ -99,6 +99,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     }
 
     const layerDetailInputs = <LayerInputs
+      key={`layer-inputs-${layerKey}`}
       layerKey={layerKey}
       inputValues={inputDetails}
       onChange={handleLayerDetailChange}

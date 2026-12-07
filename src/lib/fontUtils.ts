@@ -136,8 +136,11 @@ export async function renderSvg(state: any) {
         containerModel.models[`capital_bg`] = capitalBackground.background
         containerModel.models[`capital_bg`].layer = '1'
 
-        containerModel.models[`capital_pattern`] = capitalBackground.pattern
-        containerModel.models[`capital_pattern`].layer = '2'
+        containerModel.models[`capital_pattern_a`] = capitalBackground.patternA
+        containerModel.models[`capital_pattern_a`].layer = '2'
+
+        containerModel.models[`capital_pattern_b`] = capitalBackground.patternB
+        containerModel.models[`capital_pattern_b`].layer = '3'
 
         containerModel.models[`capital_letter`] = capitalBackground.character
         containerModel.models[`capital_letter`].layer = '6'

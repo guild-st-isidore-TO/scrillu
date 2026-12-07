@@ -299,13 +299,19 @@ export const renderIlluminatedCapital = (
         })
     }
 
-    const pattern = {
+    const patternA = {
         paths: {
             ...illuminationGrid.paths,
         },
+    }
+    makerjs.model.move(patternA, capitalBackgroundAdjust);
+
+    const patternB = {
+        paths: {
+        },
         models: illuminationParticleModels
     }
-    makerjs.model.move(pattern, capitalBackgroundAdjust);
+    makerjs.model.move(patternB, capitalBackgroundAdjust);
 
     // Positioning capital letter
     const capitalCharAdjust = [
@@ -317,7 +323,8 @@ export const renderIlluminatedCapital = (
 
     return {
         background: border,
-        pattern: pattern,
+        patternA: patternA,
+        patternB: patternB,
         character: capitalChar,
     }
 }
