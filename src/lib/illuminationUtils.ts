@@ -321,12 +321,16 @@ export const renderIlluminatedCapital = (
     makerjs.model.center(capitalChar)
     makerjs.model.moveRelative(capitalChar, capitalCharAdjust);
 
+    const outlineDist = 3
+    const outlineJoints = 1
+    const charBorder = makerjs.model.outline(capitalChar, outlineDist, outlineJoints)
+
     return {
         background: { ...border },
         patternA: patternA,
         patternB: patternB,
         border,
-        characterBorder: { ...capitalChar },
+        characterBorder: charBorder,
         character: capitalChar,
     }
 }
