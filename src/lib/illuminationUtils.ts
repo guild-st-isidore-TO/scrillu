@@ -268,24 +268,42 @@ export const renderIlluminatedCapital = (
     gridType = 'loose',
     gridUnitSize = 20,
     capitalOutlineSize = 3,
+    borderThickness = 10,
 ) => {
     const capitalCharMeasurements = makerjs.measure.modelExtents(capitalChar)
     const capitalCharWidth = capitalCharMeasurements?.width || 0
     const capitalCharHeight = capitalCharMeasurements?.height || 0
     const capitalBaselineAdjust = (height - capitalCharHeight) / 2
+    const borderAdj = borderThickness / 2
 
-    // Setting up background
-    const border = new makerjs.models.Rectangle(
-        width,
-        height,
+    const borderInner = new makerjs.models.Rectangle(
+        width - borderThickness,
+        height - borderThickness,
     )
+    borderInner.origin = [
+        borderThickness,
+        borderThickness,
+    ]
+    const border = {
+        models: {
+            inner: borderInner,
+            outer: new makerjs.models.Rectangle(
+                width + borderThickness,
+                height + borderThickness,
+            ),
+        }
+    }
 
     // Positioning capital background
     const capitalBackgroundAdjust = [
         0,
         -capitalBaselineAdjust
     ]
-    makerjs.model.move(border, capitalBackgroundAdjust);
+    const borderBackgroundAdjust = [
+        capitalBackgroundAdjust[0] - borderAdj,
+        capitalBackgroundAdjust[1] - borderAdj
+    ]
+    makerjs.model.move(border, borderBackgroundAdjust);
 
     // Setting up pattern
     const illuminationGridData = setupIlluminationGrid(width, height, gridUnitSize)
