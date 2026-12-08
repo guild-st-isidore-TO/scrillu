@@ -28,6 +28,7 @@ export default function Sidebar({ state, setState }: SidebarProps) {
     capitalMarginFactor,
     capitalPaddingFactor,
     capitalOutlineSize,
+    borderThickness,
     particleType,
     particleRadius,
     gridType,
@@ -262,6 +263,17 @@ export default function Sidebar({ state, setState }: SidebarProps) {
               onChange={(e) => setState(prev => ({ ...prev, capitalOutlineSize: Number(e.target.value) }))}
               step="1"
               min="0.1"
+            />
+          </label>
+
+          <label>
+            Border Thickness:
+            <input
+              type="number"
+              id="input-border-thickness"
+              value={borderThickness}
+              onChange={(e) => setState(prev => ({ ...prev, borderThickness: Number(e.target.value) }))}
+              step="1"
             />
           </label>
 

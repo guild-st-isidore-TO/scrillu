@@ -63,6 +63,7 @@ export default function App() {
     state.capitalMarginFactor,
     state.capitalPaddingFactor,
     state.capitalOutlineSize,
+    state.borderThickness,
     state.particleType,
     state.particleRadius,
     state.gridType,

@@ -100,6 +100,7 @@ export interface AppState {
   capitalMarginFactor: number;
   capitalPaddingFactor: number;
   capitalOutlineSize: number;
+  borderThickness: number;
   particleType: string;
   particleRadius: number;
   gridType: string;
@@ -154,6 +155,7 @@ export const defaultState: AppState = {
   capitalMarginFactor: 0.125,
   capitalPaddingFactor: 0.2,
   capitalOutlineSize: 3,
+  borderThickness: 8,
   particleType: 'cross',
   particleRadius: 4,
   gridType: 'loose' as GridType,
