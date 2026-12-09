@@ -276,6 +276,19 @@ export const renderIlluminatedCapital = (
     const capitalBaselineAdjust = (height - capitalCharHeight) / 2
     const borderAdj = borderThickness / 2
 
+    // Positioning capital background
+    const capitalBackgroundAdjust = [
+        0,
+        -capitalBaselineAdjust
+    ]
+
+    // Setting up background
+    const background = new makerjs.models.Rectangle(
+        width,
+        height,
+    )
+    makerjs.model.move(background, capitalBackgroundAdjust);
+
     const borderInner = new makerjs.models.Rectangle(
         width - borderThickness,
         height - borderThickness,
@@ -294,11 +307,6 @@ export const renderIlluminatedCapital = (
         }
     }
 
-    // Positioning capital background
-    const capitalBackgroundAdjust = [
-        0,
-        -capitalBaselineAdjust
-    ]
     const borderBackgroundAdjust = [
         capitalBackgroundAdjust[0] - borderAdj,
         capitalBackgroundAdjust[1] - borderAdj
@@ -344,7 +352,7 @@ export const renderIlluminatedCapital = (
     const charBorder = makerjs.model.outline(capitalChar, capitalOutlineSize, outlineJoints)
 
     return {
-        background: { ...border },
+        background: background,
         patternA: patternA,
         patternB: patternB,
         border,
